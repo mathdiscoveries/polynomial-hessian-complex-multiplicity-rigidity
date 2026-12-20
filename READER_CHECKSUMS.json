@@ -1,0 +1,236 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "510d2e2398924036f0514b1364ac1755f5ea1383366f1f5e9f2f1ac3332e3add",
+      "source_lines": 11,
+      "reader_sha256": "1b7fed1bcbde026d3861964a58eeabded4263c6c288916f41ff0f17ce5de72f4",
+      "reader_lines": 10,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "52aef02ae75ff98b3277113b9a42019230f2c3038ef30e70021992ea886d8af7",
+      "source_lines": 160,
+      "reader_sha256": "52aef02ae75ff98b3277113b9a42019230f2c3038ef30e70021992ea886d8af7",
+      "reader_lines": 160,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8c669608797df6654ae7e245afc28787ba8eea193b5e98389a1a6f0c3ec3edb3",
+      "dossier_code_sha256": "79a57d0af6d8c218236687ef889cbfe16c8ddeada6f4f119070bf804a3e9a41a",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "HessianRigidity/Basic.lean",
+      "source_sha256": "78e30503bac20725beefd8c27da63f0e8af6975d63eb6ae10f5af3a201bbbbf9",
+      "source_lines": 2543,
+      "reader_sha256": "78e30503bac20725beefd8c27da63f0e8af6975d63eb6ae10f5af3a201bbbbf9",
+      "reader_lines": 2543,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "eba125544faff2037fe2757c55dc9d0d740a768bd354cf905ef2f717ff1ca70d",
+      "dossier_code_sha256": "e831076b913b54a2a5edbc662bbc608c6973b88a8dbd968aaa0829daf2212a01",
+      "dossier_doc_slots": [
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "mod_doc"
+        ],
+        [
+          573,
+          false,
+          "mod_doc"
+        ],
+        [
+          1040,
+          false,
+          "mod_doc"
+        ],
+        [
+          1458,
+          false,
+          "mod_doc"
+        ],
+        [
+          1458,
+          false,
+          "decl_doc"
+        ],
+        [
+          1589,
+          false,
+          "decl_doc"
+        ],
+        [
+          1676,
+          false,
+          "decl_doc"
+        ],
+        [
+          1846,
+          false,
+          "decl_doc"
+        ],
+        [
+          1920,
+          false,
+          "mod_doc"
+        ],
+        [
+          1920,
+          false,
+          "decl_doc"
+        ],
+        [
+          2292,
+          false,
+          "decl_doc"
+        ],
+        [
+          2333,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "HessianRigidity/fidelity-packet-record.json",
+      "source_sha256": "3894df9125b0447c175fa6f72ce73b01f351d5ecb8576de95599f2be2d37cad1",
+      "source_lines": 189,
+      "reader_sha256": "a7d49c74a34238ab719a7724a602ac1c67a4a0c5fe7b2939b84ce50589e28d6f",
+      "reader_lines": 184,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "HessianRigidity/fidelity.json",
+      "source_sha256": "dea871ff5c2a3ace0973ee4c1653b897338c20c3333a7f2c682961dae50c7794",
+      "source_lines": 316,
+      "reader_sha256": "5d15228a2d45facbabe33d35e9ba8d715c0e8f5da8cd5e3793dbae0ce62677ab",
+      "reader_lines": 279,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "HessianRigidity/receipt.json",
+      "source_sha256": "811c49bba6e1bbf04ee18177da6cf03f09cb6cc355ff538f11a2b0b1a8146d13",
+      "source_lines": 1372,
+      "reader_sha256": "d88c25caa04becdaf8d2b7690d67e2af61dae9f03b4b7c035a9510a876046e7a",
+      "reader_lines": 1241,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "e637c1aac5c48ed561f5180360fa77be06832c6733d3a142b5fc279b6d1758f4",
+      "source_lines": 47,
+      "reader_sha256": "8628ce0bdcea90aa33a83554b9c00487211fa0a47a4bc0e6301853e2ed6c04a3",
+      "reader_lines": 49,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "c29cb35cdcc99a414c4dcac6ffd3ca5a7fd5ac8301efe74a1514265090994615",
+      "source_lines": 131,
+      "reader_sha256": "15ce29943ef3390c697e179470008d8c73100db80d5dff638153e500873fb9e6",
+      "reader_lines": 130,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "seat-receipts/auditor-20261218T175902Z.json",
+      "source_sha256": "6ddd78c0f254b3ed6330c0a0446b8fc31a5dabfff4628cd6b2249597e2b474f6",
+      "source_lines": 36,
+      "reader_sha256": "a1591939cb35bc73b8983f12507b7192ff91371d6d3ff789039edab92a147a86",
+      "reader_lines": 32,
+      "summary": "standalone reader metadata export; relative paths normalized"
+    }
+  ]
+}

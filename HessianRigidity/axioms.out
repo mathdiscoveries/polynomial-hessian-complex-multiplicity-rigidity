@@ -1,0 +1,8 @@
+'HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HessianRigidity.cluster_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HessianRigidity.multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HessianRigidity.endpoint_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HessianRigidity.exists_far_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HessianRigidity.exists_posCoeff_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HessianRigidity.strict_multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HessianRigidity.exists_posCoeff_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

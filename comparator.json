@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos",
+    "HessianRigidity.cluster_bound",
+    "HessianRigidity.multiplicity_bound",
+    "HessianRigidity.endpoint_rigidity",
+    "HessianRigidity.exists_far_root",
+    "HessianRigidity.exists_posCoeff_nonneg_iff",
+    "HessianRigidity.strict_multiplicity_bound",
+    "HessianRigidity.exists_posCoeff_strict_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,1241 @@
+{
+  "status": "PASS",
+  "verify_file": "HessianRigidity/Verify.lean",
+  "print_axioms_statements": 8,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 81,
+      "kind": "division_operator",
+      "declaration": "HessianRigidity.cluster_bound",
+      "snippet": "8 * (S.map fun z => pseudohypDist z a / (1 - pseudohypDist z a) ^ 2).sum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 75,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.cluster_bound",
+      "api": ".natDegree",
+      "snippet": "theorem cluster_bound {P : ℝ[X]} (hn : 2 ≤ P.natDegree)",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 97,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.endpoint_rigidity",
+      "api": ".natDegree",
+      "snippet": "theorem endpoint_rigidity {P : ℝ[X]} (hn : 2 ≤ P.natDegree)",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 100,
+      "kind": "nat_truncating_sub",
+      "declaration": "HessianRigidity.endpoint_rigidity",
+      "snippet": "(heq : P.natDegree = (P.natDegree - 2 * s) ^ 2) :",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 120,
+      "kind": "division_operator",
+      "declaration": "HessianRigidity.exists_far_root",
+      "snippet": "((P.natDegree : ℝ) - ((P.natDegree : ℝ) - 2 * (S.card : ℝ)) ^ 2) / (8 * (S.card : ℝ))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 113,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.exists_far_root",
+      "api": ".natDegree",
+      "snippet": "theorem exists_far_root {P : ℝ[X]} (hn : 2 ≤ P.natDegree)",
+      "details": [
+        ".natDegree",
+        "Real.sqrt",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "nat_truncating_sub",
+      "declaration": "HessianRigidity.exists_far_root",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 139,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
+      "api": ".natDegree",
+      "snippet": "(∃ P : ℝ[X], P.natDegree = n ∧",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 143,
+      "kind": "nat_truncating_sub",
+      "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
+      "snippet": "n ≤ (n - 2 * s) ^ 2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 151,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
+      "api": ".natDegree",
+      "snippet": "(∃ P : ℝ[X], P.natDegree = n ∧",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 155,
+      "kind": "nat_truncating_sub",
+      "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
+      "snippet": "n < (n - 2 * s) ^ 2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 47,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.hessianDet",
+      "api": "deriv",
+      "snippet": "deriv (fun u => deriv (fun v => F v Y) u) X *",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 42,
+      "kind": "nat_truncating_sub",
+      "declaration": "HessianRigidity.homogEval",
+      "snippet": "∑ k ∈ Finset.range (n + 1), P.coeff k * X ^ k * Y ^ (n - k)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 37,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.laguerrePoly",
+      "api": ".natDegree",
+      "snippet": "Polynomial.C ((P.natDegree : ℝ) - 1) * Polynomial.derivative P ^ 2 -",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 66,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos",
+      "api": ".natDegree",
+      "snippet": "theorem laguerre_nonneg_iff_hessianDet_nonpos {P : ℝ[X]} (hn : 2 ≤ P.natDegree) :",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 87,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.multiplicity_bound",
+      "api": ".natDegree",
+      "snippet": "theorem multiplicity_bound {P : ℝ[X]} (hn : 2 ≤ P.natDegree)",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 91,
+      "kind": "nat_truncating_sub",
+      "declaration": "HessianRigidity.multiplicity_bound",
+      "snippet": "P.natDegree ≤ (P.natDegree - 2 * s) ^ 2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 61,
+      "kind": "division_operator",
+      "declaration": "HessianRigidity.pseudohypDist",
+      "snippet": "‖(z - a) / (z - starRingEnd ℂ a)‖",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 127,
+      "kind": "junk_value_api",
+      "declaration": "HessianRigidity.strict_multiplicity_bound",
+      "api": ".natDegree",
+      "snippet": "theorem strict_multiplicity_bound {P : ℝ[X]} (hn : 2 ≤ P.natDegree)",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 131,
+      "kind": "nat_truncating_sub",
+      "declaration": "HessianRigidity.strict_multiplicity_bound",
+      "snippet": "P.natDegree < (P.natDegree - 2 * s) ^ 2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 8,
+    "exact_lean_claims": 8,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 8,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "HessianRigidity",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "HessianRigidity/Sanity.lean",
+  "source_files": 5,
+  "sources_sha256": "42bccec8efe07a24b794f03873e622af10362ba1393b48b7840dc49e7017427c",
+  "per_file_sha256": {
+    "HessianRigidity.lean": "793037e4085da10abf514f0487c2b9c063b2e78c2e13cc3a454e7424538c9067",
+    "HessianRigidity/Basic.lean": "78e30503bac20725beefd8c27da63f0e8af6975d63eb6ae10f5af3a201bbbbf9",
+    "HessianRigidity/Defs.lean": "49dfb6f90e0c1807d493a10a6d7b001afb0bb8b8e327daaeb57a4bdbfed5d6bb",
+    "HessianRigidity/Sanity.lean": "07d8b5e6c590d51f4dd0482ae0e116f7f6cc6d6b3bf045c505f0f84c8e01a90c",
+    "HessianRigidity/Verify.lean": "89c68576f96ef7e5d81fbed0b7ff7df746dee6c4886c752164c62fa8d8933959"
+  },
+  "inputs_sha256": {
+    "HessianRigidity/Verify.lean": "89c68576f96ef7e5d81fbed0b7ff7df746dee6c4886c752164c62fa8d8933959",
+    "HessianRigidity.lean": "793037e4085da10abf514f0487c2b9c063b2e78c2e13cc3a454e7424538c9067",
+    "HessianRigidity/Basic.lean": "78e30503bac20725beefd8c27da63f0e8af6975d63eb6ae10f5af3a201bbbbf9",
+    "HessianRigidity/Defs.lean": "49dfb6f90e0c1807d493a10a6d7b001afb0bb8b8e327daaeb57a4bdbfed5d6bb",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "c4433debc9c8cbc2d480ebb5bae3a2e3779f833e5df123f5497e2b6b648c00cc"
+  },
+  "per_file_code_signatures": {
+    "HessianRigidity.lean": {
+      "code_sha256": "4fdaa965a24e81523ec3f7fef9abe263aa48c3f3d2e6461e79b3761f7c5ebb61",
+      "code_lines": 3,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HessianRigidity/Basic.lean": {
+      "code_sha256": "e831076b913b54a2a5edbc662bbc608c6973b88a8dbd968aaa0829daf2212a01",
+      "code_lines": 2394,
+      "doc_slots": [
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "mod_doc"
+        ],
+        [
+          573,
+          false,
+          "mod_doc"
+        ],
+        [
+          1040,
+          false,
+          "mod_doc"
+        ],
+        [
+          1458,
+          false,
+          "mod_doc"
+        ],
+        [
+          1458,
+          false,
+          "decl_doc"
+        ],
+        [
+          1589,
+          false,
+          "decl_doc"
+        ],
+        [
+          1676,
+          false,
+          "decl_doc"
+        ],
+        [
+          1846,
+          false,
+          "decl_doc"
+        ],
+        [
+          1920,
+          false,
+          "mod_doc"
+        ],
+        [
+          1920,
+          false,
+          "decl_doc"
+        ],
+        [
+          2292,
+          false,
+          "decl_doc"
+        ],
+        [
+          2333,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HessianRigidity/Defs.lean": {
+      "code_sha256": "3cf7edf0429e36178f8ec3725e4a14d03a280a0cd391f6add32d0432d7f4de76",
+      "code_lines": 28,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HessianRigidity/Sanity.lean": {
+      "code_sha256": "bc89e34846858ecddcadfa83961ed8647bf97546d329dbb4debea13a5601e258",
+      "code_lines": 296,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          138,
+          false,
+          "mod_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HessianRigidity/Verify.lean": {
+      "code_sha256": "ace91b1abb20b5af1e2fed0c8a56f48a88e700d50d048e085abc7a8dc7d8d724",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "c4433debc9c8cbc2d480ebb5bae3a2e3779f833e5df123f5497e2b6b648c00cc",
+    "lakefile.toml": "4496d75c8a4194f19acc5d00b3edf7ae687a44a34ce099ea2f6bf039615235e1"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "HessianRigidity.Sanity.laguerre_nonneg_iff_hessianDet_nonpos_nonvacuous",
+      "HessianRigidity.Sanity.sanity_neg_homogEval",
+      "HessianRigidity.Sanity.sanity_pos_homogEval",
+      "HessianRigidity.Sanity.sanity_neg_laguerrePoly",
+      "HessianRigidity.Sanity.exists_posCoeff_nonneg_iff_nonvacuous",
+      "HessianRigidity.Sanity.sanity_pos_arnoldForm",
+      "HessianRigidity.Sanity.sanity_neg_affineNormalize",
+      "HessianRigidity.Sanity.sanity_neg_hessianDet",
+      "HessianRigidity.Sanity.multiplicity_bound_nonvacuous",
+      "HessianRigidity.Sanity.sanity_pos_laguerrePoly",
+      "HessianRigidity.Sanity.sanity_pos_affineNormalize",
+      "HessianRigidity.Sanity.exists_far_root_nonvacuous",
+      "HessianRigidity.Sanity.strict_multiplicity_bound_nonvacuous",
+      "HessianRigidity.Sanity.exists_posCoeff_strict_iff_nonvacuous",
+      "HessianRigidity.Sanity.sanity_neg_pseudohypDist",
+      "HessianRigidity.Sanity.sanity_pos_hessianDet",
+      "HessianRigidity.Sanity.sanity_pos_pseudohypDist",
+      "HessianRigidity.Sanity.endpoint_rigidity_nonvacuous",
+      "HessianRigidity.Sanity.cluster_bound_nonvacuous",
+      "HessianRigidity.Sanity.sanity_neg_arnoldForm"
+    ],
+    "nonvacuous_witnesses": 8,
+    "positive_tests": 6,
+    "negative_tests": 6,
+    "errors": []
+  },
+  "declarations_verified": 8,
+  "axioms_stdout_sha256": "0f15120f1846c7cf46d6e9fcb8d308f1cca005b6a7b755bcac154a06116b25ef",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos": "∀ {P : Polynomial Real},   instLENat.le 2 P.natDegree →     Iff (∀ (x : Real), Real.instLE.le 0 (Polynomial.eval x (HessianRigidity.laguerrePoly P)))       (∀ (X Y : Real), Real.instLE.le (HessianRigidity.hessianDet (HessianRigidity.homogEval P.natDegree P) X Y) 0)",
+      "HessianRigidity.cluster_bound": "∀ {P : Polynomial Real},   instLENat.le 2 P.natDegree →     (∀ (x : Real), Real.instLE.le 0 (Polynomial.eval x (HessianRigidity.laguerrePoly P))) →       ∀ {S : Multiset Complex},         Multiset.instPartialOrder.le S (Polynomial.map (Complex.instRCLike.algebraMap Real Complex) P).roots →           (∀ (z : Complex), Multiset.instMembership.mem S z → Real.instLT.lt 0 z.im) →             ∀ {a : Complex},               Real.instLT.lt 0 a.im →                 Real.instLE.le P.natDegree.cast                   (instHAdd.hAdd (instHPow.hPow (instHSub.hSub P.natDegree.cast (instHMul.hMul 2 S.card.cast)) 2)                     (instHMul.hMul 8                       (Multiset.map                           (fun z =>                             instHDiv.hDiv (HessianRigidity.pseudohypDist z a)                               (instHPow.hPow (instHSub.hSub 1 (HessianRigidity.pseudohypDist z a)) 2))                           S).sum))",
+      "HessianRigidity.multiplicity_bound": "∀ {P : Polynomial Real},   instLENat.le 2 P.natDegree →     (∀ (x : Real), Real.instLE.le 0 (Polynomial.eval x (HessianRigidity.laguerrePoly P))) →       ∀ {z : Complex},         Real.instLT.lt 0 z.im →           ∀ {s : Nat},             instLENat.le 1 s →               instLENat.le s                   (Polynomial.rootMultiplicity z (Polynomial.map (Complex.instRCLike.algebraMap Real Complex) P)) →                 instLENat.le P.natDegree (instHPow.hPow (instHSub.hSub P.natDegree (instHMul.hMul 2 s)) 2)",
+      "HessianRigidity.endpoint_rigidity": "∀ {P : Polynomial Real},   instLENat.le 2 P.natDegree →     ∀ {z : Complex},       Real.instLT.lt 0 z.im →         ∀ {s : Nat},           instLENat.le 1 s →             instLENat.le s                 (Polynomial.rootMultiplicity z (Polynomial.map (Complex.instRCLike.algebraMap Real Complex) P)) →               Eq P.natDegree (instHPow.hPow (instHSub.hSub P.natDegree (instHMul.hMul 2 s)) 2) →                 Iff (∀ (x : Real), Real.instLE.le 0 (Polynomial.eval x (HessianRigidity.laguerrePoly P)))                   (Exists fun c =>                     Exists fun φ =>                       And (Ne c 0)                         (∀ (X Y : Real),                           Eq                             (HessianRigidity.homogEval P.natDegree (HessianRigidity.affineNormalize P z)                               (instHSub.hSub (instHMul.hMul X (Real.cos φ)) (instHMul.hMul Y (Real.sin φ)))                               (instHAdd.hAdd (instHMul.hMul X (Real.sin φ)) (instHMul.hMul Y (Real.cos φ))))                             (instHMul.hMul c                               (HessianRigidity.arnoldForm s (instHSub.hSub P.natDegree (instHMul.hMul 2 s)) X Y))))",
+      "HessianRigidity.exists_far_root": "∀ {P : Polynomial Real},   instLENat.le 2 P.natDegree →     (∀ (x : Real), Real.instLE.le 0 (Polynomial.eval x (HessianRigidity.laguerrePoly P))) →       ∀ {S : Multiset Complex},         Multiset.instPartialOrder.le S (Polynomial.map (Complex.instRCLike.algebraMap Real Complex) P).roots →           (∀ (z : Complex), Multiset.instMembership.mem S z → Real.instLT.lt 0 z.im) →             instLTNat.lt (instHPow.hPow (instHSub.hSub P.natDegree (instHMul.hMul 2 S.card)) 2) P.natDegree →               ∀ {a : Complex},                 Real.instLT.lt 0 a.im →                   have δ :=                     instHDiv.hDiv                       (instHSub.hSub P.natDegree.cast                         (instHPow.hPow (instHSub.hSub P.natDegree.cast (instHMul.hMul 2 S.card.cast)) 2))                       (instHMul.hMul 8 S.card.cast);                   Exists fun z =>                     And (Multiset.instMembership.mem S z)                       (Real.instLE.le                         (instHDiv.hDiv (instHMul.hMul 2 δ)                           (instHAdd.hAdd (instHAdd.hAdd 1 (instHMul.hMul 2 δ))                             (instHAdd.hAdd 1 (instHMul.hMul 4 δ)).sqrt))                         (HessianRigidity.pseudohypDist z a))",
+      "HessianRigidity.exists_posCoeff_nonneg_iff": "∀ {n s : Nat},   instLENat.le 2 n →     instLENat.le 1 s →       instLENat.le (instHMul.hMul 2 s) n →         Iff           (Exists fun P =>             And (Eq P.natDegree n)               (And (∀ (k : Nat), instLENat.le k n → Real.instLT.lt 0 (Finsupp.instFunLike.coe P.coeff k))                 (And (∀ (x : Real), Real.instLE.le 0 (Polynomial.eval x (HessianRigidity.laguerrePoly P)))                   (Exists fun z =>                     And (Real.instLT.lt 0 z.im)                       (Eq                         (Polynomial.rootMultiplicity z (Polynomial.map (Complex.instRCLike.algebraMap Real Complex) P))                         s)))))           (instLENat.le n (instHPow.hPow (instHSub.hSub n (instHMul.hMul 2 s)) 2))",
+      "HessianRigidity.strict_multiplicity_bound": "∀ {P : Polynomial Real},   instLENat.le 2 P.natDegree →     (∀ (x : Real), Real.instLT.lt 0 (Polynomial.eval x (HessianRigidity.laguerrePoly P))) →       ∀ {z : Complex},         Real.instLT.lt 0 z.im →           ∀ {s : Nat},             instLENat.le 1 s →               instLENat.le s                   (Polynomial.rootMultiplicity z (Polynomial.map (Complex.instRCLike.algebraMap Real Complex) P)) →                 instLTNat.lt P.natDegree (instHPow.hPow (instHSub.hSub P.natDegree (instHMul.hMul 2 s)) 2)",
+      "HessianRigidity.exists_posCoeff_strict_iff": "∀ {n s : Nat},   instLENat.le 2 n →     instLENat.le 1 s →       instLENat.le (instHMul.hMul 2 s) n →         Iff           (Exists fun P =>             And (Eq P.natDegree n)               (And (∀ (k : Nat), instLENat.le k n → Real.instLT.lt 0 (Finsupp.instFunLike.coe P.coeff k))                 (And (∀ (x : Real), Real.instLT.lt 0 (Polynomial.eval x (HessianRigidity.laguerrePoly P)))                   (Exists fun z =>                     And (Real.instLT.lt 0 z.im)                       (Eq                         (Polynomial.rootMultiplicity z (Polynomial.map (Complex.instRCLike.algebraMap Real Complex) P))                         s)))))           (instLTNat.lt n (instHPow.hPow (instHSub.hSub n (instHMul.hMul 2 s)) 2))"
+    },
+    "verify_axiom_queries_count": 8,
+    "trusted_definition_surface": [
+      "HessianRigidity.affineNormalize (HessianRigidity.Defs)",
+      "HessianRigidity.arnoldForm (HessianRigidity.Defs)",
+      "HessianRigidity.hessianDet (HessianRigidity.Defs)",
+      "HessianRigidity.homogEval (HessianRigidity.Defs)",
+      "HessianRigidity.laguerrePoly (HessianRigidity.Defs)",
+      "HessianRigidity.pseudohypDist (HessianRigidity.Defs)"
+    ],
+    "custom_definition_count": 6,
+    "spec_comparator_checked": 14,
+    "spec_comparator_theorems_checked": 8,
+    "spec_comparator_definitions_checked": 6,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → ((∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) ↔ ∀ (X Y : ℝ), HessianRigidity.hessianDet (HessianRigidity.homogEval P.natDegree P) X Y ≤ 0)",
+      "HessianRigidity.cluster_bound": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) → ∀ {S : Multiset ℂ}, S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots → (∀ z ∈ S, 0 < z.im) → ∀ {a : ℂ}, 0 < a.im → ↑P.natDegree ≤ (↑P.natDegree - 2 * ↑S.card) ^ 2 + 8 * (Multiset.map (fun (z : ℂ) => HessianRigidity.pseudohypDist z a / (1 - HessianRigidity.pseudohypDist z a) ^ 2) S).sum",
+      "HessianRigidity.multiplicity_bound": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) → ∀ {z : ℂ}, 0 < z.im → ∀ {s : ℕ}, 1 ≤ s → s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) → P.natDegree ≤ (P.natDegree - 2 * s) ^ 2",
+      "HessianRigidity.endpoint_rigidity": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → ∀ {z : ℂ}, 0 < z.im → ∀ {s : ℕ}, 1 ≤ s → s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) → P.natDegree = (P.natDegree - 2 * s) ^ 2 → ((∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) ↔ ∃ (c : ℝ) (φ : ℝ), c ≠ 0 ∧ ∀ (X Y : ℝ), HessianRigidity.homogEval P.natDegree (HessianRigidity.affineNormalize P z) (X * Real.cos φ - Y * Real.sin φ) (X * Real.sin φ + Y * Real.cos φ) = c * HessianRigidity.arnoldForm s (P.natDegree - 2 * s) X Y)",
+      "HessianRigidity.exists_far_root": "∀ {P : Polynomial ℝ},\n  2 ≤ P.natDegree →\n    (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) →\n      ∀ {S : Multiset ℂ},\n        S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots →\n          (∀ z ∈ S, 0 < z.im) →\n            (P.natDegree - 2 * S.card) ^ 2 < P.natDegree →\n              ∀ {a : ℂ},\n                0 < a.im →\n                  have δ := (↑P.natDegree - (↑P.natDegree - 2 * ↑S.card) ^ 2) / (8 * ↑S.card);\n                  ∃ z ∈ S, 2 * δ / (1 + 2 * δ + √(1 + 4 * δ)) ≤ HessianRigidity.pseudohypDist z a",
+      "HessianRigidity.strict_multiplicity_bound": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → (∀ (x : ℝ), 0 < Polynomial.eval x (HessianRigidity.laguerrePoly P)) → ∀ {z : ℂ}, 0 < z.im → ∀ {s : ℕ}, 1 ≤ s → s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) → P.natDegree < (P.natDegree - 2 * s) ^ 2",
+      "HessianRigidity.exists_posCoeff_nonneg_iff": "∀ {n s : ℕ}, 2 ≤ n → 1 ≤ s → 2 * s ≤ n → ((∃ (P : Polynomial ℝ), P.natDegree = n ∧ (∀ k ≤ n, 0 < P.coeff k) ∧ (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) ∧ ∃ (z : ℂ), 0 < z.im ∧ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) = s) ↔ n ≤ (n - 2 * s) ^ 2)",
+      "HessianRigidity.exists_posCoeff_strict_iff": "∀ {n s : ℕ}, 2 ≤ n → 1 ≤ s → 2 * s ≤ n → ((∃ (P : Polynomial ℝ), P.natDegree = n ∧ (∀ k ≤ n, 0 < P.coeff k) ∧ (∀ (x : ℝ), 0 < Polynomial.eval x (HessianRigidity.laguerrePoly P)) ∧ ∃ (z : ℂ), 0 < z.im ∧ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) = s) ↔ n < (n - 2 * s) ^ 2)"
+    },
+    "statement_sha256": {
+      "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos": "940f6957d6e005e842122137b09f88eaf84d4357e8c99611ee4ee1db6d092d26",
+      "HessianRigidity.cluster_bound": "9e6c65e9e951d42282d22d7c9060c0fd8324a5018db111e52e2beeaa9123b46b",
+      "HessianRigidity.multiplicity_bound": "7dc03c4b31cf10411c10e10630e2afe3149d2cffc3e88e77bd4371c162852354",
+      "HessianRigidity.endpoint_rigidity": "d1d2a3ba207b28edde28ca4305e2c4a2d507d921d66f8893a1a7dc27b0799416",
+      "HessianRigidity.exists_far_root": "3db092e9f2f27239f8428beffaf7f9d3d4b5e4c12e01a3e1bab3793e2c0160a8",
+      "HessianRigidity.strict_multiplicity_bound": "0765f8f2307ef72b40a43955c824bfc7dfb47a882744c1ef6a676ff2b2fc4e4a",
+      "HessianRigidity.exists_posCoeff_nonneg_iff": "d7aefa5271454abc81dfef6222ae56035ec4f1fa2b879a52e462a141b7a005eb",
+      "HessianRigidity.exists_posCoeff_strict_iff": "b296e58d24ebdafaf5c0dc5c3553dc06cde28624ba00ccdb04686a400e42e502"
+    },
+    "binders": {
+      "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos": 2,
+      "HessianRigidity.cluster_bound": 8,
+      "HessianRigidity.multiplicity_bound": 8,
+      "HessianRigidity.endpoint_rigidity": 8,
+      "HessianRigidity.exists_far_root": 9,
+      "HessianRigidity.strict_multiplicity_bound": 8,
+      "HessianRigidity.exists_posCoeff_nonneg_iff": 5,
+      "HessianRigidity.exists_posCoeff_strict_iff": 5
+    },
+    "witness_coverage": {
+      "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos": "required",
+      "HessianRigidity.cluster_bound": "required",
+      "HessianRigidity.multiplicity_bound": "required",
+      "HessianRigidity.endpoint_rigidity": "required",
+      "HessianRigidity.exists_far_root": "required",
+      "HessianRigidity.strict_multiplicity_bound": "required",
+      "HessianRigidity.exists_posCoeff_nonneg_iff": "required",
+      "HessianRigidity.exists_posCoeff_strict_iff": "required"
+    },
+    "nonvacuity": {
+      "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree), True",
+      "HessianRigidity.cluster_bound": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (_ : ∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) (S : Multiset ℂ) (_ : S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots) (_ : ∀ z ∈ S, 0 < z.im) (a : ℂ) (_ : 0 < a.im), True",
+      "HessianRigidity.multiplicity_bound": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (_ : ∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) (z : ℂ) (_ : 0 < z.im) (s : ℕ) (_ : 1 ≤ s) (_ : s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P)), True",
+      "HessianRigidity.endpoint_rigidity": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (z : ℂ) (_ : 0 < z.im) (s : ℕ) (_ : 1 ≤ s) (_ : s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P)) (_ : P.natDegree = (P.natDegree - 2 * s) ^ 2), True",
+      "HessianRigidity.exists_far_root": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (_ : ∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) (S : Multiset ℂ) (_ : S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots) (_ : ∀ z ∈ S, 0 < z.im) (_ : (P.natDegree - 2 * S.card) ^ 2 < P.natDegree) (a : ℂ) (_ : 0 < a.im), True",
+      "HessianRigidity.strict_multiplicity_bound": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (_ : ∀ (x : ℝ), 0 < Polynomial.eval x (HessianRigidity.laguerrePoly P)) (z : ℂ) (_ : 0 < z.im) (s : ℕ) (_ : 1 ≤ s) (_ : s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P)), True",
+      "HessianRigidity.exists_posCoeff_nonneg_iff": "∃ (n : ℕ) (s : ℕ) (_ : 2 ≤ n) (_ : 1 ≤ s) (_ : 2 * s ≤ n), True",
+      "HessianRigidity.exists_posCoeff_strict_iff": "∃ (n : ℕ) (s : ℕ) (_ : 2 ≤ n) (_ : 1 ≤ s) (_ : 2 * s ≤ n), True"
+    },
+    "witnesses": {
+      "HessianRigidity.cluster_bound": [
+        "HessianRigidity.Sanity.cluster_bound_nonvacuous"
+      ],
+      "HessianRigidity.endpoint_rigidity": [
+        "HessianRigidity.Sanity.endpoint_rigidity_nonvacuous"
+      ],
+      "HessianRigidity.exists_far_root": [
+        "HessianRigidity.Sanity.exists_far_root_nonvacuous"
+      ],
+      "HessianRigidity.exists_posCoeff_nonneg_iff": [
+        "HessianRigidity.Sanity.exists_posCoeff_nonneg_iff_nonvacuous",
+        "HessianRigidity.Sanity.exists_posCoeff_strict_iff_nonvacuous"
+      ],
+      "HessianRigidity.exists_posCoeff_strict_iff": [
+        "HessianRigidity.Sanity.exists_posCoeff_nonneg_iff_nonvacuous",
+        "HessianRigidity.Sanity.exists_posCoeff_strict_iff_nonvacuous"
+      ],
+      "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos": [
+        "HessianRigidity.Sanity.laguerre_nonneg_iff_hessianDet_nonpos_nonvacuous"
+      ],
+      "HessianRigidity.multiplicity_bound": [
+        "HessianRigidity.Sanity.multiplicity_bound_nonvacuous"
+      ],
+      "HessianRigidity.strict_multiplicity_bound": [
+        "HessianRigidity.Sanity.strict_multiplicity_bound_nonvacuous"
+      ]
+    },
+    "surface": [
+      "HessianRigidity.homogEval",
+      "HessianRigidity.hessianDet",
+      "HessianRigidity.laguerrePoly",
+      "HessianRigidity.pseudohypDist",
+      "HessianRigidity.arnoldForm",
+      "HessianRigidity.affineNormalize"
+    ],
+    "domain_model_surface": [
+      "HessianRigidity.homogEval",
+      "HessianRigidity.hessianDet",
+      "HessianRigidity.laguerrePoly",
+      "HessianRigidity.pseudohypDist",
+      "HessianRigidity.arnoldForm",
+      "HessianRigidity.affineNormalize"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HessianRigidity.cluster_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.cluster_bound",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.endpoint_rigidity",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HessianRigidity.endpoint_rigidity",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HessianRigidity.exists_far_root",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.exists_far_root",
+        "details": [
+          "Polynomial.natDegree",
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HessianRigidity.exists_far_root",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.hessianDet",
+        "details": [
+          "deriv"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HessianRigidity.homogEval",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.laguerrePoly",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.multiplicity_bound",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HessianRigidity.multiplicity_bound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HessianRigidity.pseudohypDist",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HessianRigidity.strict_multiplicity_bound",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HessianRigidity.strict_multiplicity_bound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "HessianRigidity.Sanity.laguerre_nonneg_iff_hessianDet_nonpos_nonvacuous",
+        "statement": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "HessianRigidity.homogEval"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_neg_homogEval",
+        "statement": "HessianRigidity.homogEval 2 (Polynomial.X ^ 2 + 1) 3 4 ≠ 10"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.homogEval"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_pos_homogEval",
+        "statement": "HessianRigidity.homogEval 2 (Polynomial.X ^ 2 + 1) 3 4 = 25"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "HessianRigidity.laguerrePoly"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_neg_laguerrePoly",
+        "statement": "¬0 ≤ Polynomial.eval 0 (HessianRigidity.laguerrePoly (Polynomial.X ^ 2 + 1))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "HessianRigidity.Sanity.exists_posCoeff_nonneg_iff_nonvacuous",
+        "statement": "∃ (n : ℕ) (s : ℕ) (_ : 2 ≤ n) (_ : 1 ≤ s) (_ : 2 * s ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.arnoldForm"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_pos_arnoldForm",
+        "statement": "HessianRigidity.arnoldForm 1 2 1 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "HessianRigidity.affineNormalize"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_neg_affineNormalize",
+        "statement": "Polynomial.eval 0 (HessianRigidity.affineNormalize (Polynomial.X ^ 2 + 1) (2 + 3 * Complex.I)) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "HessianRigidity.hessianDet"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_neg_hessianDet",
+        "statement": "¬0 ≤ HessianRigidity.hessianDet (fun (X Y : ℝ) => X * Y) 0 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.laguerrePoly"
+        ],
+        "name": "HessianRigidity.Sanity.multiplicity_bound_nonvacuous",
+        "statement": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (_ : ∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) (z : ℂ) (_ : 0 < z.im) (s : ℕ) (_ : 1 ≤ s) (_ : s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P)), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.laguerrePoly"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_pos_laguerrePoly",
+        "statement": "Polynomial.eval 1 (HessianRigidity.laguerrePoly (Polynomial.X ^ 4 - 1)) = 48"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.affineNormalize"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_pos_affineNormalize",
+        "statement": "Polynomial.eval 0 (HessianRigidity.affineNormalize (Polynomial.X ^ 2 + 1) (2 + 3 * Complex.I)) = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.laguerrePoly"
+        ],
+        "name": "HessianRigidity.Sanity.exists_far_root_nonvacuous",
+        "statement": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (_ : ∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) (S : Multiset ℂ) (_ : S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots) (_ : ∀ z ∈ S, 0 < z.im) (_ : (P.natDegree - 2 * S.card) ^ 2 < P.natDegree) (a : ℂ) (_ : 0 < a.im), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.laguerrePoly"
+        ],
+        "name": "HessianRigidity.Sanity.strict_multiplicity_bound_nonvacuous",
+        "statement": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (_ : ∀ (x : ℝ), 0 < Polynomial.eval x (HessianRigidity.laguerrePoly P)) (z : ℂ) (_ : 0 < z.im) (s : ℕ) (_ : 1 ≤ s) (_ : s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P)), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "HessianRigidity.Sanity.exists_posCoeff_strict_iff_nonvacuous",
+        "statement": "∃ (n : ℕ) (s : ℕ) (_ : 2 ≤ n) (_ : 1 ≤ s) (_ : 2 * s ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "HessianRigidity.pseudohypDist"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_neg_pseudohypDist",
+        "statement": "HessianRigidity.pseudohypDist (2 * Complex.I) Complex.I ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.hessianDet"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_pos_hessianDet",
+        "statement": "HessianRigidity.hessianDet (fun (X Y : ℝ) => X ^ 2 + Y ^ 2) 0 0 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.pseudohypDist"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_pos_pseudohypDist",
+        "statement": "HessianRigidity.pseudohypDist Complex.I Complex.I = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "HessianRigidity.Sanity.endpoint_rigidity_nonvacuous",
+        "statement": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (z : ℂ) (_ : 0 < z.im) (s : ℕ) (_ : 1 ≤ s) (_ : s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P)) (_ : P.natDegree = (P.natDegree - 2 * s) ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HessianRigidity.laguerrePoly"
+        ],
+        "name": "HessianRigidity.Sanity.cluster_bound_nonvacuous",
+        "statement": "∃ (P : Polynomial ℝ) (_ : 2 ≤ P.natDegree) (_ : ∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) (S : Multiset ℂ) (_ : S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots) (_ : ∀ z ∈ S, 0 < z.im) (a : ℂ) (_ : 0 < a.im), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "HessianRigidity.arnoldForm"
+        ],
+        "name": "HessianRigidity.Sanity.sanity_neg_arnoldForm",
+        "statement": "HessianRigidity.arnoldForm 1 2 0 1 ≠ 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "HessianRigidity.Sanity.sanity_pos_affineNormalize",
+        "HessianRigidity.Sanity.sanity_pos_arnoldForm",
+        "HessianRigidity.Sanity.sanity_pos_hessianDet",
+        "HessianRigidity.Sanity.sanity_pos_homogEval",
+        "HessianRigidity.Sanity.sanity_pos_laguerrePoly",
+        "HessianRigidity.Sanity.sanity_pos_pseudohypDist"
+      ],
+      "negative": [
+        "HessianRigidity.Sanity.sanity_neg_affineNormalize",
+        "HessianRigidity.Sanity.sanity_neg_arnoldForm",
+        "HessianRigidity.Sanity.sanity_neg_hessianDet",
+        "HessianRigidity.Sanity.sanity_neg_homogEval",
+        "HessianRigidity.Sanity.sanity_neg_laguerrePoly",
+        "HessianRigidity.Sanity.sanity_neg_pseudohypDist"
+      ]
+    }
+  }
+}

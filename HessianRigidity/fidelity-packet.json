@@ -1,0 +1,249 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "HessianRigidity.affineNormalize",
+      "type": "Polynomial ℝ → ℂ → Polynomial ℝ",
+      "value": "fun (P : Polynomial ℝ) (a : ℂ) => P.comp (Polynomial.C a.re + Polynomial.C a.im * Polynomial.X)",
+      "value_typed": "fun (P : Polynomial ℝ) (a : ℂ) =>\n  P.comp ((Polynomial.C : ℝ → Polynomial ℝ) a.re + (Polynomial.C : ℝ → Polynomial ℝ) a.im * Polynomial.X)"
+    },
+    {
+      "kind": "def",
+      "name": "HessianRigidity.arnoldForm",
+      "type": "ℕ → ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (s m : ℕ) (X Y : ℝ) => (X ^ 2 + Y ^ 2) ^ s * ((↑X + ↑Y * Complex.I) ^ m).re",
+      "value_typed": "fun (s m : ℕ) (X Y : ℝ) => (X ^ 2 + Y ^ 2) ^ s * (((↑X : ℂ) + (↑Y : ℂ) * Complex.I) ^ m).re"
+    },
+    {
+      "kind": "def",
+      "name": "HessianRigidity.hessianDet",
+      "type": "(ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "value": "fun (F : ℝ → ℝ → ℝ) (X Y : ℝ) =>\n  deriv (fun (u : ℝ) => deriv (fun (v : ℝ) => F v Y) u) X * deriv (fun (u : ℝ) => deriv (fun (v : ℝ) => F X v) u) Y -\n    deriv (fun (u : ℝ) => deriv (fun (v : ℝ) => F v u) X) Y ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "HessianRigidity.homogEval",
+      "type": "ℕ → Polynomial ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (P : Polynomial ℝ) (X Y : ℝ) => ∑ k ∈ Finset.range (n + 1), P.coeff k * X ^ k * Y ^ (n - k)",
+      "value_typed": "fun (n : ℕ) (P : Polynomial ℝ) (X Y : ℝ) => ∑ k ∈ Finset.range (n + 1), (P.coeff : ℕ → ℝ) k * X ^ k * Y ^ (n - k)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "HessianRigidity.laguerrePoly",
+      "type": "Polynomial ℝ → Polynomial ℝ",
+      "value": "fun (P : Polynomial ℝ) =>\n  Polynomial.C (↑P.natDegree - 1) * Polynomial.derivative P ^ 2 -\n    Polynomial.C ↑P.natDegree * P * Polynomial.derivative (Polynomial.derivative P)",
+      "value_typed": "fun (P : Polynomial ℝ) =>\n  (Polynomial.C : ℝ → Polynomial ℝ) ((↑P.natDegree : ℝ) - 1) *\n      (Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) P ^ 2 -\n    (Polynomial.C : ℝ → Polynomial ℝ) (↑P.natDegree : ℝ) * P *\n      (Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) ((Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) P)"
+    },
+    {
+      "kind": "def",
+      "name": "HessianRigidity.pseudohypDist",
+      "type": "ℂ → ℂ → ℝ",
+      "value": "fun (z a : ℂ) => ‖(z - a) / (z - (starRingEnd ℂ) a)‖",
+      "value_typed": "fun (z a : ℂ) => ‖(z - a) / (z - (starRingEnd ℂ : ℂ → ℂ) a)‖"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "HessianRigidity.cluster_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HessianRigidity.cluster_bound",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.endpoint_rigidity",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.endpoint_rigidity",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HessianRigidity.exists_far_root",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HessianRigidity.exists_far_root",
+      "details": [
+        "Polynomial.natDegree",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.exists_far_root",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HessianRigidity.hessianDet",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.homogEval",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HessianRigidity.laguerrePoly",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.multiplicity_bound",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.multiplicity_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HessianRigidity.pseudohypDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HessianRigidity.strict_multiplicity_bound",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HessianRigidity.strict_multiplicity_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "HessianRigidity.cluster_bound",
+      "statement": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) → ∀ {S : Multiset ℂ}, S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots → (∀ z ∈ S, 0 < z.im) → ∀ {a : ℂ}, 0 < a.im → ↑P.natDegree ≤ (↑P.natDegree - 2 * ↑S.card) ^ 2 + 8 * (Multiset.map (fun (z : ℂ) => HessianRigidity.pseudohypDist z a / (1 - HessianRigidity.pseudohypDist z a) ^ 2) S).sum",
+      "statement_sha256": "9e6c65e9e951d42282d22d7c9060c0fd8324a5018db111e52e2beeaa9123b46b",
+      "statement_typed": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) → ∀ {S : Multiset ℂ}, S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots → (∀ z ∈ S, 0 < z.im) → ∀ {a : ℂ}, 0 < a.im → (↑P.natDegree : ℝ) ≤ ((↑P.natDegree : ℝ) - 2 * (↑S.card : ℝ)) ^ 2 + 8 * (Multiset.map (fun (z : ℂ) => HessianRigidity.pseudohypDist z a / (1 - HessianRigidity.pseudohypDist z a) ^ 2) S).sum"
+    },
+    {
+      "name": "HessianRigidity.endpoint_rigidity",
+      "statement": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → ∀ {z : ℂ}, 0 < z.im → ∀ {s : ℕ}, 1 ≤ s → s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) → P.natDegree = (P.natDegree - 2 * s) ^ 2 → ((∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) ↔ ∃ (c : ℝ) (φ : ℝ), c ≠ 0 ∧ ∀ (X Y : ℝ), HessianRigidity.homogEval P.natDegree (HessianRigidity.affineNormalize P z) (X * Real.cos φ - Y * Real.sin φ) (X * Real.sin φ + Y * Real.cos φ) = c * HessianRigidity.arnoldForm s (P.natDegree - 2 * s) X Y)",
+      "statement_sha256": "d1d2a3ba207b28edde28ca4305e2c4a2d507d921d66f8893a1a7dc27b0799416"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "HessianRigidity.exists_far_root",
+      "statement": "∀ {P : Polynomial ℝ},\n  2 ≤ P.natDegree →\n    (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) →\n      ∀ {S : Multiset ℂ},\n        S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots →\n          (∀ z ∈ S, 0 < z.im) →\n            (P.natDegree - 2 * S.card) ^ 2 < P.natDegree →\n              ∀ {a : ℂ},\n                0 < a.im →\n                  have δ := (↑P.natDegree - (↑P.natDegree - 2 * ↑S.card) ^ 2) / (8 * ↑S.card);\n                  ∃ z ∈ S, 2 * δ / (1 + 2 * δ + √(1 + 4 * δ)) ≤ HessianRigidity.pseudohypDist z a",
+      "statement_sha256": "3db092e9f2f27239f8428beffaf7f9d3d4b5e4c12e01a3e1bab3793e2c0160a8",
+      "statement_typed": "∀ {P : Polynomial ℝ},\n  2 ≤ P.natDegree →\n    (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) →\n      ∀ {S : Multiset ℂ},\n        S ≤ (Polynomial.map (algebraMap ℝ ℂ) P).roots →\n          (∀ z ∈ S, 0 < z.im) →\n            (P.natDegree - 2 * S.card) ^ 2 < P.natDegree →\n              ∀ {a : ℂ},\n                0 < a.im →\n                  have δ := ((↑P.natDegree : ℝ) - ((↑P.natDegree : ℝ) - 2 * (↑S.card : ℝ)) ^ 2) / (8 * (↑S.card : ℝ));\n                  ∃ z ∈ S, 2 * δ / (1 + 2 * δ + √(1 + 4 * δ)) ≤ HessianRigidity.pseudohypDist z a"
+    },
+    {
+      "name": "HessianRigidity.exists_posCoeff_nonneg_iff",
+      "statement": "∀ {n s : ℕ}, 2 ≤ n → 1 ≤ s → 2 * s ≤ n → ((∃ (P : Polynomial ℝ), P.natDegree = n ∧ (∀ k ≤ n, 0 < P.coeff k) ∧ (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) ∧ ∃ (z : ℂ), 0 < z.im ∧ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) = s) ↔ n ≤ (n - 2 * s) ^ 2)",
+      "statement_sha256": "d7aefa5271454abc81dfef6222ae56035ec4f1fa2b879a52e462a141b7a005eb",
+      "statement_typed": "∀ {n s : ℕ}, 2 ≤ n → 1 ≤ s → 2 * s ≤ n → ((∃ (P : Polynomial ℝ), P.natDegree = n ∧ (∀ k ≤ n, 0 < (P.coeff : ℕ → ℝ) k) ∧ (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) ∧ ∃ (z : ℂ), 0 < z.im ∧ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) = s) ↔ n ≤ (n - 2 * s) ^ 2)"
+    },
+    {
+      "name": "HessianRigidity.exists_posCoeff_strict_iff",
+      "statement": "∀ {n s : ℕ}, 2 ≤ n → 1 ≤ s → 2 * s ≤ n → ((∃ (P : Polynomial ℝ), P.natDegree = n ∧ (∀ k ≤ n, 0 < P.coeff k) ∧ (∀ (x : ℝ), 0 < Polynomial.eval x (HessianRigidity.laguerrePoly P)) ∧ ∃ (z : ℂ), 0 < z.im ∧ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) = s) ↔ n < (n - 2 * s) ^ 2)",
+      "statement_sha256": "b296e58d24ebdafaf5c0dc5c3553dc06cde28624ba00ccdb04686a400e42e502",
+      "statement_typed": "∀ {n s : ℕ}, 2 ≤ n → 1 ≤ s → 2 * s ≤ n → ((∃ (P : Polynomial ℝ), P.natDegree = n ∧ (∀ k ≤ n, 0 < (P.coeff : ℕ → ℝ) k) ∧ (∀ (x : ℝ), 0 < Polynomial.eval x (HessianRigidity.laguerrePoly P)) ∧ ∃ (z : ℂ), 0 < z.im ∧ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) = s) ↔ n < (n - 2 * s) ^ 2)"
+    },
+    {
+      "name": "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos",
+      "statement": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → ((∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) ↔ ∀ (X Y : ℝ), HessianRigidity.hessianDet (HessianRigidity.homogEval P.natDegree P) X Y ≤ 0)",
+      "statement_sha256": "940f6957d6e005e842122137b09f88eaf84d4357e8c99611ee4ee1db6d092d26"
+    },
+    {
+      "name": "HessianRigidity.multiplicity_bound",
+      "statement": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → (∀ (x : ℝ), 0 ≤ Polynomial.eval x (HessianRigidity.laguerrePoly P)) → ∀ {z : ℂ}, 0 < z.im → ∀ {s : ℕ}, 1 ≤ s → s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) → P.natDegree ≤ (P.natDegree - 2 * s) ^ 2",
+      "statement_sha256": "7dc03c4b31cf10411c10e10630e2afe3149d2cffc3e88e77bd4371c162852354"
+    },
+    {
+      "name": "HessianRigidity.strict_multiplicity_bound",
+      "statement": "∀ {P : Polynomial ℝ}, 2 ≤ P.natDegree → (∀ (x : ℝ), 0 < Polynomial.eval x (HessianRigidity.laguerrePoly P)) → ∀ {z : ℂ}, 0 < z.im → ∀ {s : ℕ}, 1 ≤ s → s ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) P) → P.natDegree < (P.natDegree - 2 * s) ^ 2",
+      "statement_sha256": "0765f8f2307ef72b40a43955c824bfc7dfb47a882744c1ef6a676ff2b2fc4e4a"
+    }
+  ]
+}
