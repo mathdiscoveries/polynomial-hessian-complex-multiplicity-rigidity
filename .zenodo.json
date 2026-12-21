@@ -23,6 +23,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25486671",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/polynomial-hessian-complex-multiplicity-rigidity",
       "relation": "isSupplementTo",
       "resource_type": "other"
