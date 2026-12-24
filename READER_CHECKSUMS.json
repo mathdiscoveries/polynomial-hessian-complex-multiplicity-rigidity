@@ -223,14 +223,6 @@
       "reader_sha256": "169d8ec8dca7aa939296b6b3618b2c1f37749a6038c22efd747fec3a33d06296",
       "reader_lines": 130,
       "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "seat-receipts/auditor-20261218T175902Z.json",
-      "source_sha256": "6ddd78c0f254b3ed6330c0a0446b8fc31a5dabfff4628cd6b2249597e2b474f6",
-      "source_lines": 36,
-      "reader_sha256": "a1591939cb35bc73b8983f12507b7192ff91371d6d3ff789039edab92a147a86",
-      "reader_lines": 32,
-      "summary": "standalone reader metadata export; relative paths normalized"
     }
   ]
 }
