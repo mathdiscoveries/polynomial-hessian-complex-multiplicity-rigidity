@@ -5,9 +5,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact arithmetic and numerical computations for HessianRigidity. | Sections 1, 2, 5, 7 | 5 s |
-| `paper/figures/make_architecture.py` | Generate proof architecture diagram mapping sections to Lean 4 theorems C1-C8. | not named in the text | 141 s |
-| `paper/figures/make_cluster.py` | Generate Figure 3: Cayley disk cluster exclusion zone and dispersed-root scaling. | not named in the text | 24 s |
-| `paper/figures/make_hero.py` | Generate Page-1 hero figure: (n, s) admissibility phase diagram and polar Hessian profiles. | not named in the text | 26 s |
 
 ## What rests on a program
 
@@ -15,8 +12,8 @@ The paper's list of its claims ties no statement to a program.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+They need Python 3 and no other package.
 
 These files belong to the edition 2026-12-25-v5 of the paper.
 
