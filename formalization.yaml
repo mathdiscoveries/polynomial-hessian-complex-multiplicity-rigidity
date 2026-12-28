@@ -77,6 +77,45 @@ sources:
     location: "https://doi.org/10.1070/RM2001v056n06ABEH000452"
     relationship: background
     note: "Russian Math. Surveys 56:6 (2001), 1019-1083, Zbl 1058.58018. Checked sections 5 to 7 directly. Page 1036 computes the Hessian including equality. Page 1037 gives the polynomial family."
+  - title: "On the geometric structure of certain real algebraic surfaces"
+    authors:
+      - "Miguel Angel Guadarrama-García"
+      - "Adriana Ortiz-Rodríguez"
+    id: "arXiv:1609.07446"
+    type: paper
+    location: "https://arxiv.org/abs/1609.07446"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On some combinatorial formulae coming from Hessian Topology"
+    authors:
+      - "Adriana Ortiz-Rodríguez"
+      - "Federico Sánchez-Bringas"
+    id: "arXiv:1611.08226"
+    type: paper
+    location: "https://arxiv.org/abs/1611.08226"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On the non-existence of certain real algebraic surfaces"
+    authors:
+      - "Miguel Angel Guadarrama-García"
+    id: "arXiv:2510.04025"
+    type: paper
+    location: "https://arxiv.org/abs/2510.04025"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Complete Resolution of B.Shapiro's Conjecture 12"
+    authors:
+      - "Lande Ma"
+      - "Zhaokun Ma"
+    id: "arXiv:2510.08957"
+    type: paper
+    location: "https://arxiv.org/abs/2510.08957"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 

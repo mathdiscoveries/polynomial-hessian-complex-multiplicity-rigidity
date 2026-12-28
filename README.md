@@ -47,3 +47,10 @@ lake build HessianRigidity.Sanity && lake env lean HessianRigidity/Sanity.lean
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
 Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
+
+## Prior Work and Antecedents
+
+- Miguel Angel Guadarrama-García, Adriana Ortiz-Rodríguez, "On the geometric structure of certain real algebraic surfaces" ([arXiv:1609.07446](https://arxiv.org/abs/1609.07446)).
+- Adriana Ortiz-Rodríguez, Federico Sánchez-Bringas, "On some combinatorial formulae coming from Hessian Topology" ([arXiv:1611.08226](https://arxiv.org/abs/1611.08226)).
+- Miguel Angel Guadarrama-García, "On the non-existence of certain real algebraic surfaces" ([arXiv:2510.04025](https://arxiv.org/abs/2510.04025)).
+- Lande Ma, Zhaokun Ma, "Complete Resolution of B.Shapiro's Conjecture 12" ([arXiv:2510.08957](https://arxiv.org/abs/2510.08957)).
