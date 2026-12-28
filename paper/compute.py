@@ -164,10 +164,13 @@ def dec_sin(x):
 
 def main():
     # 1. Motivating quartic P(x) = (x + 2)^4 - 1
-    quartic = [15, 32, 24, 8, 1]
+    shift = [2, 1]  # x + 2
+    shift2 = poly_mul(shift, shift)
+    quartic = poly_plus(poly_mul(shift2, shift2), [-1])
+    assert quartic == [15, 32, 24, 8, 1]
     assert all(c > 0 for c in quartic)
     q_lag = laguerre_poly(quartic)
-    assert q_lag == [192, 192, 48]
+    assert q_lag == [192, 192, 48] == poly_scale(shift2, 48)
 
     # 2. Exact polynomial identities across 0 <= m <= 10, 1 <= s <= 50
     counts = Counter(verify_arnold_pair(m, s) for m in range(11) for s in range(1, 51))
@@ -224,7 +227,7 @@ def main():
             'rhs_ceil': ceil_dp(rhs_d, 2),
         }
 
-    # 5. Exact Chebyshev-Lobatto Lagrange derivative verification for m = 1..10
+    # 5. Floating-point check of the Chebyshev-Lobatto Lagrange derivatives, m = 1..10
     cheb_max_m = 10
     for m in range(1, cheb_max_m + 1):
         xs = [math.cos(j * math.pi / m) for j in range(m + 1)]
@@ -296,7 +299,7 @@ def main():
     r10_asymp = r0_d - c1_d / Decimal(10)
     assert abs(r10_exact - r10_asymp) < Decimal('0.001')
 
-    # 9. Positive-coefficient count in degrees n = 4..10
+    # 9. Largest admissible multiplicity s in degrees n = 4, 5, 9 and 16
     max_s_n4_ge = max_mult_for_deg(4, strict=False)
     max_s_n4_gt = max_mult_for_deg(4, strict=True)
     max_s_n5_gt = max_mult_for_deg(5, strict=True)
