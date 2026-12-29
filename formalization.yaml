@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Sharp Nonreal Root Multiplicity Bound, Endpoint Rigidity, and Pseudohyperbolic Clustering Obstruction under the Laguerre Inequality"
+  name: "Sharp Nonreal Root Multiplicity Bound, Endpoint Rigidity, and Pseudohyperbolic Clustering Obstruction for Real Polynomials under the Degree-Normalized Laguerre Inequality on the Real Line"
   description: "Pure-kernel Lean 4.35 + Mathlib formalization of nonreal root multiplicity, endpoint rigidity, strict positivity, and pseudohyperbolic clustering bounds for real polynomials satisfying the degree-n Laguerre inequality D_P = (n - 1)(P')^2 - n P P'' >= 0 on R, with all 8 of 8 compared theorems proved unconditionally (zero sorry in the proved solution and library, zero native_decide, standard axioms only). For any multiset S of upper-half-plane roots and center a in H, n <= (n - 2|S|)^2 + 8 sum rho_j / (1 - rho_j)^2, yielding the universal multiplicity bound n <= (n - 2s)^2, unique endpoint rigidity at n = m^2 forcing (X^2 + Y^2)^s Re((X + iY)^m) up to affine normalization, homogenization, rotation, and nonzero scaling, an explicit separation radius bound, and sharp positive-coefficient existence criteria n <= m^2 (non-strict) and n < m^2 (strict). No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/polynomial-hessian-complex-multiplicity-rigidity"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["26C10", "30C15", "26D05", "41A17"]
 
 sources:
-  - title: "Sharp Nonreal Root Multiplicity Bound, Endpoint Rigidity, and Pseudohyperbolic Clustering Obstruction under the Laguerre Inequality"
+  - title: "Sharp Nonreal Root Multiplicity Bound, Endpoint Rigidity, and Pseudohyperbolic Clustering Obstruction for Real Polynomials under the Degree-Normalized Laguerre Inequality on the Real Line"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25486671"
@@ -32,7 +32,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/1301.2364"
     relationship: background
-    note: "Open-access preprint arXiv:1301.2364v2 (2013), read in full text; Proposition 10 (p. 9) and eqs. (3)-(4) (p. 10) treat the polar hyperbolicity criterion and concentrated binary family."
+    note: "Open-access preprint arXiv:1301.2364v2 (2013), read in full text; Proposition 10 (p. 9) and eqs. (3)-(4) (p. 10) apply the polar hyperbolicity criterion, credited there to Arnold, to the concentrated binary family."
   - title: "On the concavity of a sum of elementary symmetric polynomials"
     authors:
       - "X. Lachaume"
@@ -49,7 +49,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/1912.04951"
     relationship: background
-    note: "Section 5, equation (5.2) on page 23 of arXiv:1912.04951v5 gives the earlier quartic family."
+    note: "Section 5, equation (5.2) on page 23 of arXiv:1912.04951v5 gives the earlier quartic family. The same translation to obtain positive coefficients applies to (5.2)."
   - title: "On the number of real zeroes of a homogeneous differential polynomial and a generalization of the Hawaii conjecture"
     authors:
       - "O. Katkova"
@@ -59,7 +59,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/2406.00686"
     relationship: background
-    note: "Open-access preprint arXiv:2406.00686v1 (published in Complex Anal. Oper. Theory 19, Art. 39, 2025), read in full text; Section 3, eqs. (3.15)-(3.16) supply prior quartic counterexamples."
+    note: "Open-access preprint arXiv:2406.00686v1 (published in Complex Anal. Oper. Theory 19, Art. 39, 2025), read in full text; Section 3, eqs. (3.15)-(3.16). The quartics in (3.15) have negative constant term. Their translates p(x + L) for sufficiently large L > 0 give counterexamples to Lachaume's Conjecture 3."
   - title: "On an Arnold's Conjecture Concerning the Space of Hyperbolic Homogeneous Polynomials"
     authors:
       - "V. A. Gómez-Gutiérrez"
@@ -68,7 +68,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1007/s13398-026-01897-3"
     relationship: background
-    note: "RACSAM 120:109 (2026) (eq. (2) on p. 3, Theorem 2.1, Theorem 2.3(i) on p. 10) and arXiv:2503.12219v3 (eq. (2) on p. 2, Theorem 2.3 on p. 8), read in full text; records sufficiency of Arnold's family for n < m^2 (prior work)."
+    note: "RACSAM 120:109 (2026) (eq. (2) on p. 3, Theorem 2.1, Theorem 2.3(i) and its proof on pp. 9–10) and arXiv:2503.12219v3 (eq. (2) on p. 2, Theorem 2.3 on p. 8), read in full text; records sufficiency of Arnold's family for n < m^2 (prior work)."
   - title: "Astroidal geometry of hypocycloids and the Hessian topology of hyperbolic polynomials"
     authors:
       - "V. I. Arnold"
@@ -152,7 +152,7 @@ alignment:
   namespace: "HessianRigidity"
   theorems:
     - name: "laguerre_nonneg_iff_hessianDet_nonpos"
-      informal: "For a real polynomial P of degree n >= 2, D_P(x) >= 0 for all x in R if and only if the Hessian determinant of its degree-n homogenization F(X, Y) = Y^n P(X/Y) is nonpositive everywhere on R^2."
+      informal: "For a real polynomial P of degree n >= 2, D_P(x) >= 0 for all x in R if and only if the Hessian determinant of its degree-n homogenization F(X, Y) = sum_k P_k X^k Y^(n-k) (equal to Y^n P(X/Y) for Y != 0) is nonpositive everywhere on R^2."
     - name: "cluster_bound"
       informal: "For any real polynomial P of degree n >= 2 satisfying D_P(x) >= 0 for all x in R, any multiset S of upper-half-plane roots of P (counted up to multiplicity), and any center a in H, n <= (n - 2|S|)^2 + 8 sum_{z in S} rho(z, a) / (1 - rho(z, a))^2."
     - name: "multiplicity_bound"
