@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Sharp Nonreal Root Multiplicity Bound, Endpoint Rigidity, and Pseudohyperbolic Clustering Obstruction for Real Polynomials under the Degree-Normalized Laguerre Inequality on the Real Line"
-  description: "Pure-kernel Lean 4.35 + Mathlib formalization of nonreal root multiplicity, endpoint rigidity, strict positivity, and pseudohyperbolic clustering bounds for real polynomials satisfying the degree-n Laguerre inequality D_P = (n - 1)(P')^2 - n P P'' >= 0 on R, with all 8 of 8 compared theorems proved unconditionally (zero sorry in the proved solution and library, zero native_decide, standard axioms only). For any multiset S of upper-half-plane roots and center a in H, n <= (n - 2|S|)^2 + 8 sum rho_j / (1 - rho_j)^2, yielding the universal multiplicity bound n <= (n - 2s)^2, unique endpoint rigidity at n = m^2 forcing (X^2 + Y^2)^s Re((X + iY)^m) up to affine normalization, homogenization, rotation, and nonzero scaling, an explicit separation radius bound, and sharp positive-coefficient existence criteria n <= m^2 (non-strict) and n < m^2 (strict). No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/polynomial-hessian-complex-multiplicity-rigidity"
+  description: "Pure-kernel Lean 4.35 + Mathlib formalization of nonreal root multiplicity, endpoint rigidity, strict positivity, and pseudohyperbolic clustering bounds for real polynomials satisfying the degree-n Laguerre inequality D_P = (n - 1)(P')^2 - n P P'' >= 0 on R, with all 8 of 8 compared theorems proved unconditionally (zero sorry in the proved solution and library, zero native_decide, standard axioms only). Let P have degree n>=2, with integers s>=1, m=n-2s>=0. If D_P>=0 on R, any multiset S of roots in the upper half-plane H, counted up to multiplicity, and any a in H satisfy n<=(n-2|S|)^2+8*sum_{z in S}rho(z,a)/(1-rho(z,a))^2, rho being pseudohyperbolic distance. This gives a separation radius when n>(n-2|S|)^2, and n<=m^2 for a root in H of multiplicity at least s. Given such a root and n=m^2, D_P>=0 on R exactly when normalizing it to i, homogenizing, and rotating gives a nonzero multiple of (X^2+Y^2)^s*Re((X+iY)^m). Some P with positive coefficients and a root in H of exact multiplicity s has D_P>=0 on R exactly when n<=m^2, and D_P>0 exactly when n<m^2. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/polynomial-hessian-complex-multiplicity-rigidity"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -26,16 +26,16 @@ sources:
     note: "Companion research finding. All 8 compared theorems (8 of 8 claims, zero external Lean barriers) are proved unconditionally in pure-kernel Lean 4.35. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/polynomial-hessian-complex-multiplicity-rigidity."
   - title: "On the Arnold's conjecture on hyperbolic homogeneous polynomials"
     authors:
-      - "A. Ortiz-Rodríguez"
-      - "F. Sánchez-Bringas"
+      - "Adriana Ortiz-Rodríguez"
+      - "Federico Sánchez-Bringas"
     id: "arxiv:1301.2364"
     type: paper
     location: "https://arxiv.org/abs/1301.2364"
-    relationship: background
-    note: "Open-access preprint arXiv:1301.2364v2 (2013), read in full text; Proposition 10 (p. 9) and eqs. (3)-(4) (p. 10) apply the polar hyperbolicity criterion, credited there to Arnold, to the concentrated binary family."
+    relationship: adapts
+    note: "Open-access preprint arXiv:1301.2364v2 (2013), read in full text; Proposition 10 (p. 9) and eqs. (3)-(4) (p. 10) apply the polar hyperbolicity criterion, credited there to Arnold, to the concentrated binary family. The converse direction of C4 (endpoint_rigidity) adapts this argument at n = m^2: laguerre_nonneg_of_polar_nonpos proves that the non-strict form of inequality (3) at every angle gives D_P >= 0 on R, and polarForm_cos_laguerre computes the left side of (3) for a multiple of cos(m(theta - phi))."
   - title: "On the concavity of a sum of elementary symmetric polynomials"
     authors:
-      - "X. Lachaume"
+      - "Xavier Lachaume"
     id: "arxiv:1712.10327"
     type: paper
     location: "https://arxiv.org/abs/1712.10327"
@@ -43,8 +43,8 @@ sources:
     note: "Open-access preprint arXiv:1712.10327v1, read in full text; motivating Conjecture 3 (p. 5) and Theorem 2.4 (p. 6). Bare counterexamples to Conjecture 3 are prior work and not claimed as new."
   - title: "On the number of non-real zeroes of a homogeneous differential polynomial and a generalization of the Laguerre inequalities"
     authors:
-      - "M. Tyaglov"
-      - "M. J. Atia"
+      - "Mikhail Tyaglov"
+      - "Mohamed J. Atia"
     id: "arxiv:1912.04951"
     type: paper
     location: "https://arxiv.org/abs/1912.04951"
@@ -52,9 +52,9 @@ sources:
     note: "Section 5, equation (5.2) on page 23 of arXiv:1912.04951v5 gives the earlier quartic family. The same translation to obtain positive coefficients applies to (5.2)."
   - title: "On the number of real zeroes of a homogeneous differential polynomial and a generalization of the Hawaii conjecture"
     authors:
-      - "O. Katkova"
-      - "M. Tyaglov"
-      - "A. Vishnyakova"
+      - "Olga Katkova"
+      - "Mikhail Tyaglov"
+      - "Anna Vishnyakova"
     id: "arxiv:2406.00686"
     type: paper
     location: "https://arxiv.org/abs/2406.00686"
@@ -62,21 +62,21 @@ sources:
     note: "Open-access preprint arXiv:2406.00686v1 (published in Complex Anal. Oper. Theory 19, Art. 39, 2025), read in full text; Section 3, eqs. (3.15)-(3.16). The quartics in (3.15) have negative constant term. Their translates p(x + L) for sufficiently large L > 0 give counterexamples to Lachaume's Conjecture 3."
   - title: "On an Arnold's Conjecture Concerning the Space of Hyperbolic Homogeneous Polynomials"
     authors:
-      - "V. A. Gómez-Gutiérrez"
-      - "A. Ortiz-Rodríguez"
+      - "Vinicio A. Gómez-Gutiérrez"
+      - "Adriana Ortiz-Rodríguez"
     id: "doi:10.1007/s13398-026-01897-3"
     type: paper
     location: "https://doi.org/10.1007/s13398-026-01897-3"
-    relationship: background
-    note: "RACSAM 120:109 (2026) (eq. (2) on p. 3, Theorem 2.1, Theorem 2.3(i) and its proof on pp. 9–10) and arXiv:2503.12219v3 (eq. (2) on p. 2, Theorem 2.3 on p. 8), read in full text; records sufficiency of Arnold's family for n < m^2 (prior work)."
+    relationship: adapts
+    note: "RACSAM 120:109 (2026) and arXiv:2503.12219v3, read in full text. Eq. (2) (p. 3 in RACSAM, p. 2 in arXiv) records, with credit to Arnold, sufficiency of Arnold's family for n < m^2 (prior work). The converse direction of C8 (exists_posCoeff_strict_iff) proves the corresponding strict inequality D_P > 0 on R for the dehomogenized family (from arnoldPoly_laguerre) and extends it by a real translation (exists_taylor_posCoeff) to strictly positive coefficients. Theorem 2.1 and Theorem 2.3 (p. 8 in arXiv; proof of part (i) on pp. 9–10) concern connected components and other hyperbolic polynomials, and are context only."
   - title: "Astroidal geometry of hypocycloids and the Hessian topology of hyperbolic polynomials"
     authors:
-      - "V. I. Arnold"
+      - "Vladimir I. Arnold"
     id: "doi:10.1070/RM2001v056n06ABEH000452"
     type: paper
     location: "https://doi.org/10.1070/RM2001v056n06ABEH000452"
-    relationship: background
-    note: "Russian Math. Surveys 56:6 (2001), 1019-1083, Zbl 1058.58018. Checked sections 5 to 7 directly. Page 1036 computes the Hessian including equality. Page 1037 gives the polynomial family."
+    relationship: adapts
+    note: "Russian Math. Surveys 56:6 (2001), 1019-1083, Zbl 1058.58018. Checked sections 5 to 7 directly. Page 1036 computes the Hessian including equality. Page 1037 gives the polynomial family, which is arnoldForm in the Lean. The converse direction of C4 (endpoint_rigidity, via polarForm_cos_laguerre) reproves the nonpositive sign at equality n = m^2. The converse directions of C6 (exists_posCoeff_nonneg_iff) and C8 (exists_posCoeff_strict_iff), via arnoldPoly_laguerre, adapt the family by a real translation that makes all coefficients strictly positive."
   - title: "On the geometric structure of certain real algebraic surfaces"
     authors:
       - "Miguel Angel Guadarrama-García"
@@ -152,7 +152,7 @@ alignment:
   namespace: "HessianRigidity"
   theorems:
     - name: "laguerre_nonneg_iff_hessianDet_nonpos"
-      informal: "For a real polynomial P of degree n >= 2, D_P(x) >= 0 for all x in R if and only if the Hessian determinant of its degree-n homogenization F(X, Y) = sum_k P_k X^k Y^(n-k) (equal to Y^n P(X/Y) for Y != 0) is nonpositive everywhere on R^2."
+      informal: "For a real polynomial P of degree n >= 2, D_P(x) >= 0 for all x in R if and only if the Hessian determinant of its degree-n homogenization F(X, Y) = sum_{k=0}^n P_k X^k Y^(n-k) (equal to Y^n P(X/Y) for Y != 0) is nonpositive everywhere on R^2."
     - name: "cluster_bound"
       informal: "For any real polynomial P of degree n >= 2 satisfying D_P(x) >= 0 for all x in R, any multiset S of upper-half-plane roots of P (counted up to multiplicity), and any center a in H, n <= (n - 2|S|)^2 + 8 sum_{z in S} rho(z, a) / (1 - rho(z, a))^2."
     - name: "multiplicity_bound"

@@ -37,7 +37,8 @@ def laguerrePoly (P : ℝ[X]) : ℝ[X] :=
   Polynomial.C ((P.natDegree : ℝ) - 1) * Polynomial.derivative P ^ 2 -
     Polynomial.C (P.natDegree : ℝ) * P * Polynomial.derivative (Polynomial.derivative P)
 
-/-- Degree-`n` homogenization `Y^n P(X / Y)` of a real polynomial `P`, evaluated at `(X, Y)`. -/
+/-- Homogeneous coefficient sum through degree `n`. For `P.natDegree ≤ n` this is the degree-`n`
+homogenization, equal to `Y^n P(X / Y)` when `Y ≠ 0` and to `P.coeff n * X^n` when `Y = 0`. -/
 def homogEval (n : ℕ) (P : ℝ[X]) (X Y : ℝ) : ℝ :=
   ∑ k ∈ Finset.range (n + 1), P.coeff k * X ^ k * Y ^ (n - k)
 
@@ -48,7 +49,8 @@ def hessianDet (F : ℝ → ℝ → ℝ) (X Y : ℝ) : ℝ :=
       deriv (fun u => deriv (fun v => F X v) u) Y -
     (deriv (fun u => deriv (fun v => F v u) X) Y) ^ 2
 
-/-- Real increasing affine normalization `x ↦ P(Re a + (Im a) x)` sending `a` to `i`. -/
+/-- Substitution `x ↦ Re a + (Im a) x` in `P`. For `0 < a.im` it is increasing and its inverse
+sends the root coordinate `a` to `i`. -/
 def affineNormalize (P : ℝ[X]) (a : ℂ) : ℝ[X] :=
   P.comp (Polynomial.C a.re + Polynomial.C a.im * Polynomial.X)
 

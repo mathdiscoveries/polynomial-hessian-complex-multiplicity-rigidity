@@ -1,12 +1,13 @@
 {
   "status": "PASS",
   "verify_file": "HessianRigidity/Verify.lean",
-  "print_axioms_statements": 8,
+  "declarations_verified": 8,
+  "axioms_stdout_sha256": "0f15120f1846c7cf46d6e9fcb8d308f1cca005b6a7b755bcac154a06116b25ef",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 81,
+      "line": 83,
       "kind": "division_operator",
       "declaration": "HessianRigidity.cluster_bound",
       "snippet": "8 * (S.map fun z => pseudohypDist z a / (1 - pseudohypDist z a) ^ 2).sum",
@@ -21,7 +22,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 75,
+      "line": 77,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.cluster_bound",
       "api": ".natDegree",
@@ -37,7 +38,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 97,
+      "line": 99,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.endpoint_rigidity",
       "api": ".natDegree",
@@ -53,7 +54,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 100,
+      "line": 102,
       "kind": "nat_truncating_sub",
       "declaration": "HessianRigidity.endpoint_rigidity",
       "snippet": "(heq : P.natDegree = (P.natDegree - 2 * s) ^ 2) :",
@@ -67,7 +68,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 120,
+      "line": 122,
       "kind": "division_operator",
       "declaration": "HessianRigidity.exists_far_root",
       "snippet": "((P.natDegree : ℝ) - ((P.natDegree : ℝ) - 2 * (S.card : ℝ)) ^ 2) / (8 * (S.card : ℝ))",
@@ -82,7 +83,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 113,
+      "line": 115,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.exists_far_root",
       "api": ".natDegree",
@@ -112,7 +113,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 139,
+      "line": 141,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
       "api": ".natDegree",
@@ -128,7 +129,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 143,
+      "line": 145,
       "kind": "nat_truncating_sub",
       "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
       "snippet": "n ≤ (n - 2 * s) ^ 2",
@@ -142,7 +143,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 151,
+      "line": 153,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
       "api": ".natDegree",
@@ -158,7 +159,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 155,
+      "line": 157,
       "kind": "nat_truncating_sub",
       "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
       "snippet": "n < (n - 2 * s) ^ 2",
@@ -172,7 +173,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 47,
+      "line": 48,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.hessianDet",
       "api": "deriv",
@@ -187,7 +188,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 42,
+      "line": 43,
       "kind": "nat_truncating_sub",
       "declaration": "HessianRigidity.homogEval",
       "snippet": "∑ k ∈ Finset.range (n + 1), P.coeff k * X ^ k * Y ^ (n - k)",
@@ -217,7 +218,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 66,
+      "line": 68,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos",
       "api": ".natDegree",
@@ -233,7 +234,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 87,
+      "line": 89,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.multiplicity_bound",
       "api": ".natDegree",
@@ -249,7 +250,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 91,
+      "line": 93,
       "kind": "nat_truncating_sub",
       "declaration": "HessianRigidity.multiplicity_bound",
       "snippet": "P.natDegree ≤ (P.natDegree - 2 * s) ^ 2",
@@ -263,7 +264,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 61,
+      "line": 63,
       "kind": "division_operator",
       "declaration": "HessianRigidity.pseudohypDist",
       "snippet": "‖(z - a) / (z - starRingEnd ℂ a)‖",
@@ -278,7 +279,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 127,
+      "line": 129,
       "kind": "junk_value_api",
       "declaration": "HessianRigidity.strict_multiplicity_bound",
       "api": ".natDegree",
@@ -294,7 +295,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 131,
+      "line": 133,
       "kind": "nat_truncating_sub",
       "declaration": "HessianRigidity.strict_multiplicity_bound",
       "snippet": "P.natDegree < (P.natDegree - 2 * s) ^ 2",
@@ -324,295 +325,6 @@
     },
     "errors": []
   },
-  "target": "HessianRigidity",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "HessianRigidity/Sanity.lean",
-  "source_files": 5,
-  "sources_sha256": "42bccec8efe07a24b794f03873e622af10362ba1393b48b7840dc49e7017427c",
-  "per_file_sha256": {
-    "HessianRigidity.lean": "793037e4085da10abf514f0487c2b9c063b2e78c2e13cc3a454e7424538c9067",
-    "HessianRigidity/Basic.lean": "78e30503bac20725beefd8c27da63f0e8af6975d63eb6ae10f5af3a201bbbbf9",
-    "HessianRigidity/Defs.lean": "49dfb6f90e0c1807d493a10a6d7b001afb0bb8b8e327daaeb57a4bdbfed5d6bb",
-    "HessianRigidity/Sanity.lean": "07d8b5e6c590d51f4dd0482ae0e116f7f6cc6d6b3bf045c505f0f84c8e01a90c",
-    "HessianRigidity/Verify.lean": "89c68576f96ef7e5d81fbed0b7ff7df746dee6c4886c752164c62fa8d8933959"
-  },
-  "inputs_sha256": {
-    "HessianRigidity/Verify.lean": "89c68576f96ef7e5d81fbed0b7ff7df746dee6c4886c752164c62fa8d8933959",
-    "HessianRigidity.lean": "793037e4085da10abf514f0487c2b9c063b2e78c2e13cc3a454e7424538c9067",
-    "HessianRigidity/Basic.lean": "78e30503bac20725beefd8c27da63f0e8af6975d63eb6ae10f5af3a201bbbbf9",
-    "HessianRigidity/Defs.lean": "49dfb6f90e0c1807d493a10a6d7b001afb0bb8b8e327daaeb57a4bdbfed5d6bb",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "c4433debc9c8cbc2d480ebb5bae3a2e3779f833e5df123f5497e2b6b648c00cc"
-  },
-  "per_file_code_signatures": {
-    "HessianRigidity.lean": {
-      "code_sha256": "4fdaa965a24e81523ec3f7fef9abe263aa48c3f3d2e6461e79b3761f7c5ebb61",
-      "code_lines": 3,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HessianRigidity/Basic.lean": {
-      "code_sha256": "e831076b913b54a2a5edbc662bbc608c6973b88a8dbd968aaa0829daf2212a01",
-      "code_lines": 2394,
-      "doc_slots": [
-        [
-          32,
-          false,
-          "mod_doc"
-        ],
-        [
-          37,
-          false,
-          "mod_doc"
-        ],
-        [
-          305,
-          false,
-          "decl_doc"
-        ],
-        [
-          333,
-          false,
-          "mod_doc"
-        ],
-        [
-          573,
-          false,
-          "mod_doc"
-        ],
-        [
-          1040,
-          false,
-          "mod_doc"
-        ],
-        [
-          1458,
-          false,
-          "mod_doc"
-        ],
-        [
-          1458,
-          false,
-          "decl_doc"
-        ],
-        [
-          1589,
-          false,
-          "decl_doc"
-        ],
-        [
-          1676,
-          false,
-          "decl_doc"
-        ],
-        [
-          1846,
-          false,
-          "decl_doc"
-        ],
-        [
-          1920,
-          false,
-          "mod_doc"
-        ],
-        [
-          1920,
-          false,
-          "decl_doc"
-        ],
-        [
-          2292,
-          false,
-          "decl_doc"
-        ],
-        [
-          2333,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HessianRigidity/Defs.lean": {
-      "code_sha256": "3cf7edf0429e36178f8ec3725e4a14d03a280a0cd391f6add32d0432d7f4de76",
-      "code_lines": 28,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HessianRigidity/Sanity.lean": {
-      "code_sha256": "bc89e34846858ecddcadfa83961ed8647bf97546d329dbb4debea13a5601e258",
-      "code_lines": 296,
-      "doc_slots": [
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          138,
-          false,
-          "mod_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ],
-        [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          205,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HessianRigidity/Verify.lean": {
-      "code_sha256": "ace91b1abb20b5af1e2fed0c8a56f48a88e700d50d048e085abc7a8dc7d8d724",
-      "code_lines": 10,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "c4433debc9c8cbc2d480ebb5bae3a2e3779f833e5df123f5497e2b6b648c00cc",
-    "lakefile.toml": "4496d75c8a4194f19acc5d00b3edf7ae687a44a34ce099ea2f6bf039615235e1"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "HessianRigidity.Sanity.laguerre_nonneg_iff_hessianDet_nonpos_nonvacuous",
-      "HessianRigidity.Sanity.sanity_neg_homogEval",
-      "HessianRigidity.Sanity.sanity_pos_homogEval",
-      "HessianRigidity.Sanity.sanity_neg_laguerrePoly",
-      "HessianRigidity.Sanity.exists_posCoeff_nonneg_iff_nonvacuous",
-      "HessianRigidity.Sanity.sanity_pos_arnoldForm",
-      "HessianRigidity.Sanity.sanity_neg_affineNormalize",
-      "HessianRigidity.Sanity.sanity_neg_hessianDet",
-      "HessianRigidity.Sanity.multiplicity_bound_nonvacuous",
-      "HessianRigidity.Sanity.sanity_pos_laguerrePoly",
-      "HessianRigidity.Sanity.sanity_pos_affineNormalize",
-      "HessianRigidity.Sanity.exists_far_root_nonvacuous",
-      "HessianRigidity.Sanity.strict_multiplicity_bound_nonvacuous",
-      "HessianRigidity.Sanity.exists_posCoeff_strict_iff_nonvacuous",
-      "HessianRigidity.Sanity.sanity_neg_pseudohypDist",
-      "HessianRigidity.Sanity.sanity_pos_hessianDet",
-      "HessianRigidity.Sanity.sanity_pos_pseudohypDist",
-      "HessianRigidity.Sanity.endpoint_rigidity_nonvacuous",
-      "HessianRigidity.Sanity.cluster_bound_nonvacuous",
-      "HessianRigidity.Sanity.sanity_neg_arnoldForm"
-    ],
-    "nonvacuous_witnesses": 8,
-    "positive_tests": 6,
-    "negative_tests": 6,
-    "errors": []
-  },
-  "declarations_verified": 8,
-  "axioms_stdout_sha256": "0f15120f1846c7cf46d6e9fcb8d308f1cca005b6a7b755bcac154a06116b25ef",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -638,6 +350,7 @@
     "spec_comparator_checked": 14,
     "spec_comparator_theorems_checked": 8,
     "spec_comparator_definitions_checked": 6,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1237,5 +950,292 @@
         "HessianRigidity.Sanity.sanity_neg_pseudohypDist"
       ]
     }
+  },
+  "target": "HessianRigidity",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "HessianRigidity/Sanity.lean",
+  "source_files": 5,
+  "sources_sha256": "a6536ead0a6d9d97281b24db70e0d71ff03741117a7526092f1fb7d62e6704b9",
+  "per_file_sha256": {
+    "HessianRigidity.lean": "793037e4085da10abf514f0487c2b9c063b2e78c2e13cc3a454e7424538c9067",
+    "HessianRigidity/Basic.lean": "78e30503bac20725beefd8c27da63f0e8af6975d63eb6ae10f5af3a201bbbbf9",
+    "HessianRigidity/Defs.lean": "4d395908d6bc24fa794ab60b80e3cfd035a710cad98d95c18d1ae3736dae0ac2",
+    "HessianRigidity/Sanity.lean": "07d8b5e6c590d51f4dd0482ae0e116f7f6cc6d6b3bf045c505f0f84c8e01a90c",
+    "HessianRigidity/Verify.lean": "89c68576f96ef7e5d81fbed0b7ff7df746dee6c4886c752164c62fa8d8933959"
+  },
+  "inputs_sha256": {
+    "HessianRigidity/Verify.lean": "89c68576f96ef7e5d81fbed0b7ff7df746dee6c4886c752164c62fa8d8933959",
+    "HessianRigidity.lean": "793037e4085da10abf514f0487c2b9c063b2e78c2e13cc3a454e7424538c9067",
+    "HessianRigidity/Basic.lean": "78e30503bac20725beefd8c27da63f0e8af6975d63eb6ae10f5af3a201bbbbf9",
+    "HessianRigidity/Defs.lean": "4d395908d6bc24fa794ab60b80e3cfd035a710cad98d95c18d1ae3736dae0ac2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "c4433debc9c8cbc2d480ebb5bae3a2e3779f833e5df123f5497e2b6b648c00cc"
+  },
+  "per_file_code_signatures": {
+    "HessianRigidity.lean": {
+      "code_sha256": "4fdaa965a24e81523ec3f7fef9abe263aa48c3f3d2e6461e79b3761f7c5ebb61",
+      "code_lines": 3,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HessianRigidity/Basic.lean": {
+      "code_sha256": "e831076b913b54a2a5edbc662bbc608c6973b88a8dbd968aaa0829daf2212a01",
+      "code_lines": 2394,
+      "doc_slots": [
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "mod_doc"
+        ],
+        [
+          573,
+          false,
+          "mod_doc"
+        ],
+        [
+          1040,
+          false,
+          "mod_doc"
+        ],
+        [
+          1458,
+          false,
+          "mod_doc"
+        ],
+        [
+          1458,
+          false,
+          "decl_doc"
+        ],
+        [
+          1589,
+          false,
+          "decl_doc"
+        ],
+        [
+          1676,
+          false,
+          "decl_doc"
+        ],
+        [
+          1846,
+          false,
+          "decl_doc"
+        ],
+        [
+          1920,
+          false,
+          "mod_doc"
+        ],
+        [
+          1920,
+          false,
+          "decl_doc"
+        ],
+        [
+          2292,
+          false,
+          "decl_doc"
+        ],
+        [
+          2333,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HessianRigidity/Defs.lean": {
+      "code_sha256": "3cf7edf0429e36178f8ec3725e4a14d03a280a0cd391f6add32d0432d7f4de76",
+      "code_lines": 28,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HessianRigidity/Sanity.lean": {
+      "code_sha256": "bc89e34846858ecddcadfa83961ed8647bf97546d329dbb4debea13a5601e258",
+      "code_lines": 296,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          138,
+          false,
+          "mod_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HessianRigidity/Verify.lean": {
+      "code_sha256": "ace91b1abb20b5af1e2fed0c8a56f48a88e700d50d048e085abc7a8dc7d8d724",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "c4433debc9c8cbc2d480ebb5bae3a2e3779f833e5df123f5497e2b6b648c00cc",
+    "lakefile.toml": "4496d75c8a4194f19acc5d00b3edf7ae687a44a34ce099ea2f6bf039615235e1"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "HessianRigidity.Sanity.laguerre_nonneg_iff_hessianDet_nonpos_nonvacuous",
+      "HessianRigidity.Sanity.sanity_neg_homogEval",
+      "HessianRigidity.Sanity.sanity_pos_homogEval",
+      "HessianRigidity.Sanity.sanity_neg_laguerrePoly",
+      "HessianRigidity.Sanity.exists_posCoeff_nonneg_iff_nonvacuous",
+      "HessianRigidity.Sanity.sanity_pos_arnoldForm",
+      "HessianRigidity.Sanity.sanity_neg_affineNormalize",
+      "HessianRigidity.Sanity.sanity_neg_hessianDet",
+      "HessianRigidity.Sanity.multiplicity_bound_nonvacuous",
+      "HessianRigidity.Sanity.sanity_pos_laguerrePoly",
+      "HessianRigidity.Sanity.sanity_pos_affineNormalize",
+      "HessianRigidity.Sanity.exists_far_root_nonvacuous",
+      "HessianRigidity.Sanity.strict_multiplicity_bound_nonvacuous",
+      "HessianRigidity.Sanity.exists_posCoeff_strict_iff_nonvacuous",
+      "HessianRigidity.Sanity.sanity_neg_pseudohypDist",
+      "HessianRigidity.Sanity.sanity_pos_hessianDet",
+      "HessianRigidity.Sanity.sanity_pos_pseudohypDist",
+      "HessianRigidity.Sanity.endpoint_rigidity_nonvacuous",
+      "HessianRigidity.Sanity.cluster_bound_nonvacuous",
+      "HessianRigidity.Sanity.sanity_neg_arnoldForm"
+    ],
+    "nonvacuous_witnesses": 8,
+    "positive_tests": 6,
+    "negative_tests": 6,
+    "errors": []
   }
 }
