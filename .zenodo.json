@@ -5,7 +5,7 @@
       "orcid": "https://orcid.org/0000-0001-6221-9014"
     }
   ],
-  "title": "Sharp Nonreal Root Multiplicity Bound, Endpoint Rigidity, and Pseudohyperbolic Clustering Obstruction for Real Polynomials under the Degree-Normalized Laguerre Inequality on the Real Line",
+  "title": "Nonreal Root Multiplicity, Endpoint Rigidity, and Clustering under the Degree-Normalized Laguerre Inequality",
   "description": "Standalone Lean 4.35 + Mathlib formalization establishing nonreal root multiplicity, endpoint rigidity, strict positivity, and pseudohyperbolic clustering bounds for real polynomials satisfying the degree-n Laguerre inequality D_P = (n - 1)(P')^2 - n P P'' >= 0 on R. All 8 of 8 compared theorems are proved unconditionally (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 8 Palomar Comparator sorry placeholders, zero native_decide, zero external Lean barriers, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/polynomial-hessian-complex-multiplicity-rigidity",
   "upload_type": "software",
   "access_right": "open",
@@ -56,6 +56,31 @@
       "identifier": "https://doi.org/10.1070/RM2001v056n06ABEH000452",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1301.2364",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1609.07446",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1611.08226",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2510.04025",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2510.08957",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

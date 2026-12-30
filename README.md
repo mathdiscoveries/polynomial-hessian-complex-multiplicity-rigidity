@@ -1,4 +1,4 @@
-# Nonreal Root Multiplicity, Endpoint Rigidity, and Pseudohyperbolic Clustering for Real Polynomials under the Degree-Normalized Laguerre Inequality on the Real Line (`HessianRigidity`)
+# Nonreal Root Multiplicity, Endpoint Rigidity, and Clustering under the Degree-Normalized Laguerre Inequality
 
 Standalone pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`, no umbrella import of Mathlib, zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only) formalization establishing the universal complex root multiplicity bound, complete endpoint rigidity, sharp positive-coefficient existence (both non-strict and strict), and quantitative pseudohyperbolic clustering obstruction for real polynomials satisfying the degree-`n` Laguerre inequality `D_P = (n - 1)(P')^2 - n P P'' >= 0` on `R`.
 

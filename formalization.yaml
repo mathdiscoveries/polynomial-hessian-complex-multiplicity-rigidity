@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Sharp Nonreal Root Multiplicity Bound, Endpoint Rigidity, and Pseudohyperbolic Clustering Obstruction for Real Polynomials under the Degree-Normalized Laguerre Inequality on the Real Line"
+  name: "Nonreal Root Multiplicity, Endpoint Rigidity, and Clustering under the Degree-Normalized Laguerre Inequality"
   description: "Pure-kernel Lean 4.35 + Mathlib formalization of nonreal root multiplicity, endpoint rigidity, strict positivity, and pseudohyperbolic clustering bounds for real polynomials satisfying the degree-n Laguerre inequality D_P = (n - 1)(P')^2 - n P P'' >= 0 on R, with all 8 of 8 compared theorems proved unconditionally (zero sorry in the proved solution and library, zero native_decide, standard axioms only). Let P have degree n>=2, with integers s>=1, m=n-2s>=0. If D_P>=0 on R, any multiset S of roots in the upper half-plane H, counted up to multiplicity, and any a in H satisfy n<=(n-2|S|)^2+8*sum_{z in S}rho(z,a)/(1-rho(z,a))^2, rho being pseudohyperbolic distance. This gives a separation radius when n>(n-2|S|)^2, and n<=m^2 for a root in H of multiplicity at least s. Given such a root and n=m^2, D_P>=0 on R exactly when normalizing it to i, homogenizing, and rotating gives a nonzero multiple of (X^2+Y^2)^s*Re((X+iY)^m). Some P with positive coefficients and a root in H of exact multiplicity s has D_P>=0 on R exactly when n<=m^2, and D_P>0 exactly when n<m^2. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/polynomial-hessian-complex-multiplicity-rigidity"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["26C10", "30C15", "26D05", "41A17"]
 
 sources:
-  - title: "Sharp Nonreal Root Multiplicity Bound, Endpoint Rigidity, and Pseudohyperbolic Clustering Obstruction for Real Polynomials under the Degree-Normalized Laguerre Inequality on the Real Line"
+  - title: "Nonreal Root Multiplicity, Endpoint Rigidity, and Clustering under the Degree-Normalized Laguerre Inequality"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25486671"

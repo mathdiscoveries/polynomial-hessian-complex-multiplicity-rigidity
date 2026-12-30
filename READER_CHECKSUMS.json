@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "495cf8fcff05b35fd221e62992e7484cf9d56ed8a46432114af3395024311c7a",
+      "source_lines": 57,
+      "reader_sha256": "b0be5601a97c7641d931bedc644b56f1d51dab5a3af94d454927570cbb4cde8c",
+      "reader_lines": 87,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "Challenge.lean",
       "source_sha256": "216d8207f9195e8ec19b8a78ed9d6e47bf869d78b166f2ed772cadb2997f0acd",
       "source_lines": 162,
@@ -249,17 +257,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "1e984ba837546308890b6d7d7a8d05547ef80502813a6c78f28dcad76c395fc5",
+      "source_sha256": "a283333ee67674d72987df69b08784473336c1e4d8c2041bdb82b3951721a6e0",
       "source_lines": 62,
-      "reader_sha256": "b493be411abee5952cda7fd78cf042bc39184daa23c5d2c860e78340e5d20796",
+      "reader_sha256": "3ea7d53b8cfdc6bfcc03cfb32c321ff76ad918cc1f3b6918214c26f998aa180a",
       "reader_lines": 64,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "693c1439d21acb4661b92b736076fcd4e3e489bab66ffa4eef4d2880215b025f",
+      "source_sha256": "1669847980bf450cbfc616114155115d5dfc4e14a6eb5db51631ab828ba038b8",
       "source_lines": 170,
-      "reader_sha256": "e0b8d22f9cf2a1cf59bb262998ca55db64b327d5db9b999916ef43b30b953533",
+      "reader_sha256": "5d3f380495596c078552311e406ff9eaa4bd67ae4db6c9981d9b791bc6725097",
       "reader_lines": 169,
       "summary": "standalone reader metadata export"
     }
