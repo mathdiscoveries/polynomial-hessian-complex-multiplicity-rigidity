@@ -6,218 +6,208 @@
     "axiom_reports": 8,
     "compared_theorems": 8,
     "supporting": 0,
-    "note": "HessianRigidity/Verify.lean runs #print axioms on 8 declarations: the 8 library theorems that prove the statements compared in Challenge.lean. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Here scope.supporting is 0 because Verify.lean records no standalone #print axioms queries outside comparator.json; within comparator.json, the 8 compared claims comprise 7 main and 1 supporting."
+    "note": "HessianRigidity/Verify.lean runs #print axioms on 8 declarations: the 8 library theorems that prove the statements compared in Challenge.lean. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Whatever a queried declaration depends on is covered by the axiom report of that declaration. Here scope.supporting is 0 because Verify.lean records no standalone #print axioms queries outside comparator.json; within comparator.json, the 8 compared claims comprise 7 main and 1 supporting."
   },
   "claims": [
     {
       "id": "C1",
-      "claim_id": "C1",
       "is_main": false,
       "informal_statement": "For a real polynomial `P` of degree `n >= 2`, `D_P(x) >= 0` for all `x in R` if and only if the Hessian determinant of its degree-`n` homogenization `F(X, Y) = sum_{k=0}^n P_k X^k Y^(n-k)` is nonpositive everywhere on `R^2`.",
       "lean_theorem": "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos",
       "lean_statement_sha256": "940f6957d6e005e842122137b09f88eaf84d4357e8c99611ee4ee1db6d092d26",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The only outer condition on P is natural degree n ≥ 2. The real evaluation of (n−1)(P′)²−nPP″ is nonnegative at every x iff the iterated partials of the full coefficient sum give determinant ≤ 0 at every real pair. The forward proof treats Y = 0 by continuity and the reverse evaluates at Y = 1.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "HessianRigidity.Sanity.laguerre_nonneg_iff_hessianDet_nonpos_nonvacuous"
+      "nonvacuous_witness": "HessianRigidity.Sanity.laguerre_nonneg_iff_hessianDet_nonpos_nonvacuous",
+      "justification": "The Lean statement is the same equivalence for every real polynomial of natural degree n at least 2. The right side ranges over all real X and Y, including Y = 0 and the origin. HessianRigidity.homogEval at P.natDegree is the coefficient sum in the claim, and HessianRigidity.hessianDet applied to it gives the ordinary second partial derivatives, because that sum is a polynomial in X and Y."
     },
     {
       "id": "C2",
-      "claim_id": "C2",
       "is_main": true,
       "informal_statement": "For any real polynomial `P` of degree `n >= 2` with `D_P >= 0` on `R`, any multiset `S` of upper-half-plane roots of `P` (allowing repetitions up to actual multiplicities), and any center `a` with `Im a > 0`, `n <= (n - 2|S|)^2 + 8 sum_{z in S} rho(z, a) / (1 - rho(z, a))^2`.",
       "lean_theorem": "HessianRigidity.cluster_bound",
       "lean_statement_sha256": "9e6c65e9e951d42282d22d7c9060c0fd8324a5018db111e52e2beeaa9123b46b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Multiset inclusion in the roots after scalar extension to ℂ bounds each count by its multiplicity. Every selected root and the arbitrary center have positive imaginary part. With the global weak sign, Lean bounds n by the real square (n−2|S|)² plus eight times the mapped sum of ρ/(1−ρ)², preserving repetitions and allowing the empty multiset.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "HessianRigidity.Sanity.cluster_bound_nonvacuous"
+      "nonvacuous_witness": "HessianRigidity.Sanity.cluster_bound_nonvacuous",
+      "justification": "S ≤ roots, as multisets, says that each root occurs in S at most as often as its multiplicity. The cardinality and the sum both count repetitions, a is any point with positive imaginary part, and the subtraction n - 2|S| is taken in the reals. Each term of the sum has a nonzero denominator, since HessianRigidity.pseudohypDist is below 1 for two points of the upper half-plane. Nothing is assumed about the other roots of P."
     },
     {
       "id": "C3",
-      "claim_id": "C3",
       "is_main": true,
       "informal_statement": "If `P` has degree `n >= 2`, `D_P >= 0` on `R`, and `z` in the upper half-plane is a root of `P` of multiplicity at least `s >= 1`, then `n <= (n - 2s)^2`.",
       "lean_theorem": "HessianRigidity.multiplicity_bound",
       "lean_statement_sha256": "7dc03c4b31cf10411c10e10630e2afe3149d2cffc3e88e77bd4371c162852354",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The sign holds on all of ℝ. Every positive integer s up to the complex root multiplicity is allowed. Centering C2 at z with s copies of z makes every summand zero. Pairing conjugates gives 2s ≤ n, so the natural square gives precisely the stated inclusive bound.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "HessianRigidity.Sanity.multiplicity_bound_nonvacuous"
+      "nonvacuous_witness": "HessianRigidity.Sanity.multiplicity_bound_nonvacuous",
+      "justification": "Lean assumes s ≥ 1 and s at most the root multiplicity of z in P over the complex numbers, which is the claim's \"multiplicity at least s\". The conclusion uses natural-number subtraction. It agrees with the integer statement because z and its conjugate are distinct roots of equal multiplicity, so 2s ≤ n."
     },
     {
       "id": "C4",
-      "claim_id": "C4",
       "is_main": true,
       "informal_statement": "For a real polynomial `P` of degree `n >= 2` with an upper-half-plane root `z` (`Im z > 0`) of multiplicity at least `s >= 1` satisfying `n = (n - 2s)^2` (putting `m = n - 2s`), `D_P(x) >= 0` for all `x in R` holds if and only if there exist real numbers `c != 0` and `phi` such that homogenizing `affineNormalize P z` to degree `n` and rotating `(X, Y)` by `phi` equals `c * (X^2 + Y^2)^s Re((X + i Y)^m)` identically on `R^2`.",
       "lean_theorem": "HessianRigidity.endpoint_rigidity",
       "lean_statement_sha256": "d1d2a3ba207b28edde28ca4305e2c4a2d507d921d66f8893a1a7dc27b0799416",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The upper root has multiplicity at least s and n = (n−2s)². Global nonnegativity is one side of the equivalence. The other chooses a single real c ≠ 0 and angle φ before quantifying X,Y. The substitution is Re z + Im z · x, the degree remains n, and the rotation acts on the arguments of the homogenization. The right side is c times the stated radial factor and real part with exponent n−2s.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "HessianRigidity.Sanity.endpoint_rigidity_nonvacuous"
+      "nonvacuous_witness": "HessianRigidity.Sanity.endpoint_rigidity_nonvacuous",
+      "justification": "Under the claim's hypotheses, including n = (n - 2s)^2, Lean proves both directions of the equivalence. The rotation (X cos φ - Y sin φ, X sin φ + Y cos φ), the condition c ≠ 0 and the identity for all real X and Y are as claimed, with m = n - 2s. HessianRigidity.affineNormalize P z has the same degree as P because z has positive imaginary part, so homogenizing to P.natDegree is homogenizing to its own degree. The natural-number subtraction does not truncate, since 2s ≤ n follows from the multiplicity hypothesis."
     },
     {
       "id": "C5",
-      "claim_id": "C5",
       "is_main": true,
       "informal_statement": "Under the hypotheses of `C2` (`deg P = n >= 2`, `D_P >= 0` on `R`, `S` a multiset of upper-half-plane roots of `P` up to multiplicity, `Im a > 0`) whenever `(n - 2|S|)^2 < n`, setting `delta = (n - (n - 2|S|)^2) / (8|S|)`, there exists `z in S` with `rho(z, a) >= 2 delta / (1 + 2 delta + sqrt(1 + 4 delta))`.",
       "lean_theorem": "HessianRigidity.exists_far_root",
       "lean_statement_sha256": "3db092e9f2f27239f8428beffaf7f9d3d4b5e4c12e01a3e1bab3793e2c0160a8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "C2's polynomial, sign, root counts and half-plane hypotheses are retained. The strict trigger uses the ordinary difference by conjugate pairing. For t = |S|, Lean sets δ = (n−(n−2t)²)/(8t) in ℝ. For each center it finds a member of S with distance at least 2δ/(1+2δ+√(1+4δ)), including equality.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "HessianRigidity.Sanity.exists_far_root_nonvacuous"
+      "nonvacuous_witness": "HessianRigidity.Sanity.exists_far_root_nonvacuous",
+      "justification": "The hypotheses are those of HessianRigidity.cluster_bound together with (n - 2|S|)^2 < n, and δ and the lower bound are the claimed expressions over the reals. Lean does not assume that S is nonempty: the empty multiset would give n^2 < n, which is false. The natural-number subtraction in the hypothesis agrees with the real one in δ because 2|S| ≤ n."
     },
     {
       "id": "C6",
-      "claim_id": "C6",
       "is_main": true,
       "informal_statement": "For integers `n >= 2` and `1 <= s` with `2s <= n`, a degree-`n` real polynomial `P` with all coefficients `P.coeff k > 0` (`0 <= k <= n`), `D_P(x) >= 0` for all `x in R`, and an upper-half-plane root `z` (`Im z > 0`) of exact multiplicity `s` exists if and only if `n <= (n - 2s)^2`.",
       "lean_theorem": "HessianRigidity.exists_posCoeff_nonneg_iff",
       "lean_statement_sha256": "d7aefa5271454abc81dfef6222ae56035ec4f1fa2b879a52e462a141b7a005eb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The natural parameters cover exactly the stated integers. One real P has degree n, positive coefficients at every index through n including 0, nonnegative D on all of ℝ and an upper root of multiplicity equal to s. Necessity uses C3. For n ≤ (n−2s)² the translated polynomial supplies all the properties together, including at equality.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "HessianRigidity.Sanity.exists_posCoeff_nonneg_iff_nonvacuous"
+      "nonvacuous_witness": "HessianRigidity.Sanity.exists_posCoeff_nonneg_iff_nonvacuous",
+      "justification": "For n ≥ 2, s ≥ 1 and 2s ≤ n, Lean proves the equivalence in both directions. The polynomial has natural degree exactly n, every coefficient from index 0 to n is positive, the Laguerre inequality is weak, and the multiplicity at some z with positive imaginary part equals s exactly. The subtraction n - 2s does not truncate, by the hypothesis 2s ≤ n."
     },
     {
       "id": "C7",
-      "claim_id": "C7",
       "is_main": true,
       "informal_statement": "If `P` has degree `n >= 2`, strict `D_P(x) > 0` for all `x in R`, and `z` in the upper half-plane (`Im z > 0`) is a root of `P` of multiplicity at least `s >= 1`, then `n < (n - 2s)^2`.",
       "lean_theorem": "HessianRigidity.strict_multiplicity_bound",
       "lean_statement_sha256": "0765f8f2307ef72b40a43955c824bfc7dfb47a882744c1ef6a676ff2b2fc4e4a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Strict positivity at every real x and the same lower bound s on upper root multiplicity as in C3 imply the strict numerical inequality. In the equality case C4 gives a cosine whose polar identity forces a zero of D at a finite real argument. No extra sign condition at infinity is imposed.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "HessianRigidity.Sanity.strict_multiplicity_bound_nonvacuous"
+      "nonvacuous_witness": "HessianRigidity.Sanity.strict_multiplicity_bound_nonvacuous",
+      "justification": "Lean assumes the strict inequality at every real x and multiplicity at least s ≥ 1 at a point z with positive imaginary part, and concludes the strict bound n < (n - 2s)^2. The natural-number subtraction does not truncate, because the conjugate root gives 2s ≤ n."
     },
     {
       "id": "C8",
-      "claim_id": "C8",
       "is_main": true,
       "informal_statement": "For integers `n >= 2` and `1 <= s` with `2s <= n`, a degree-`n` real polynomial `P` with all coefficients `P.coeff k > 0` (`0 <= k <= n`), strict `D_P(x) > 0` for all `x in R`, and an upper-half-plane root `z` (`Im z > 0`) of exact multiplicity `s` exists if and only if `n < (n - 2s)^2`.",
       "lean_theorem": "HessianRigidity.exists_posCoeff_strict_iff",
       "lean_statement_sha256": "b296e58d24ebdafaf5c0dc5c3553dc06cde28624ba00ccdb04686a400e42e502",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "For n ≥ 2, s ≥ 1 and 2s ≤ n the same polynomial must have degree n, positive coefficients from 0 through n, strict positivity of D on ℝ and an upper root of exact multiplicity s. C7 forces n < (n−2s)². Conversely the strict cutoff makes both weights in the sum of squares positive, and translation preserves the strict sign and exact multiplicity.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "HessianRigidity.Sanity.exists_posCoeff_strict_iff_nonvacuous"
+      "nonvacuous_witness": "HessianRigidity.Sanity.exists_posCoeff_strict_iff_nonvacuous",
+      "justification": "For n ≥ 2, s ≥ 1 and 2s ≤ n, Lean proves the equivalence in both directions with the strict Laguerre inequality at every real x and the strict bound n < (n - 2s)^2. Degree exactly n, positivity of all coefficients from index 0 to n, and exact multiplicity s are as in the claim."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "HessianRigidity.cluster_bound",
       "kind": "division_operator",
-      "justification": "For upper z,a the difference |z−conj(a)|²−|z−a|² equals 4 Im z Im a > 0. Thus 0 ≤ ρ < 1 and each real divisor (1−ρ)² is positive. An empty multiset has no summands."
+      "justification": "The divisor is (1 - HessianRigidity.pseudohypDist z a)^2. Every z in S and the point a have positive imaginary part, so the distance is below 1 and the divisor is positive."
     },
     {
       "declaration": "HessianRigidity.cluster_bound",
       "kind": "junk_value_api",
-      "justification": "The bound 2 ≤ P.natDegree excludes the zero polynomial, whose natural degree is zero. The injective coefficient embedding preserves nonzeroness, so the complex roots carry their ordinary counts."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial. The hypothesis 2 ≤ P.natDegree excludes the zero polynomial and all constants, so the value is the true degree."
     },
     {
       "declaration": "HessianRigidity.endpoint_rigidity",
       "kind": "junk_value_api",
-      "justification": "The premise n ≥ 2 excludes P = 0. The slope Im z is positive, so affineNormalize_natDegree ensures the degree used for the rotated homogenization is still the actual degree."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial. The hypothesis 2 ≤ P.natDegree excludes the zero polynomial and all constants, so the value is the true degree."
     },
     {
       "declaration": "HessianRigidity.endpoint_rigidity",
       "kind": "nat_truncating_sub",
-      "justification": "Even before using the endpoint equation, s copies of the upper root and their conjugates account for 2s degrees by real_quad_factorization. Hence both occurrences of n−2s give the ordinary difference. The equation n = (n−2s)² with n ≥ 2 forces the exponent to be at least two."
+      "justification": "The natural-number subtraction P.natDegree - 2 * s does not truncate. z has positive imaginary part and multiplicity at least s, and its conjugate is a different root of equal multiplicity, so 2s is at most the degree."
     },
     {
       "declaration": "HessianRigidity.exists_far_root",
       "kind": "division_operator",
-      "justification": "If |S| = 0 the trigger would read n² < n. Thus 8|S| > 0. Pairing conjugates lets the trigger pass to ℝ, giving δ > 0. The radius denominator 1+2δ+√(1+4δ) is then strictly positive."
+      "justification": "The divisor 8|S| in δ is positive: an empty S would turn the hypothesis into n^2 < n, which is false for n ≥ 2. Then δ is positive, so the divisor 1 + 2δ + √(1 + 4δ) is positive."
     },
     {
       "declaration": "HessianRigidity.exists_far_root",
       "kind": "junk_value_api",
-      "justification": "The lower degree bound excludes zero. As 2|S| ≤ n and |S| > 0, the strict inequality gives δ > 0. The radicand 1+4δ exceeds one, so Real.sqrt gives its positive square root."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial. The hypothesis 2 ≤ P.natDegree excludes the zero polynomial and all constants, so the value is the true degree. Real.sqrt returns 0 on negative numbers, but here its argument 1 + 4δ is above 1 because δ is positive."
     },
     {
       "declaration": "HessianRigidity.exists_far_root",
       "kind": "nat_truncating_sub",
-      "justification": "real_quad_factorization applied to the selected upper roots gives 2|S| ≤ n. Nat.cast_sub therefore identifies the trigger's difference with the real subtraction in δ."
+      "justification": "The natural-number subtraction P.natDegree - 2 * S.card does not truncate. The members of S have positive imaginary part, and their conjugates are further roots with the same multiplicities, so 2|S| is at most the degree."
     },
     {
       "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
       "kind": "junk_value_api",
-      "justification": "Any witness has P.natDegree = n ≥ 2 and hence P ≠ 0. This degree fixes both the final coefficient index and the parameter in the weak Laguerre inequality."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial. The statement asks for P.natDegree = n with 2 ≤ n, so P is nonzero and its degree is exactly n."
     },
     {
       "declaration": "HessianRigidity.exists_posCoeff_nonneg_iff",
       "kind": "nat_truncating_sub",
-      "justification": "The explicit premise 2s ≤ n makes the natural difference exact. At 2s = n it is zero and the weak numerical criterion fails because n ≥ 2."
+      "justification": "The natural-number subtraction n - 2 * s does not truncate, because 2 * s ≤ n is a hypothesis."
     },
     {
       "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
       "kind": "junk_value_api",
-      "justification": "The polynomial in the existential must have natural degree equal to n ≥ 2. The value assigned to the degree of zero cannot supply a witness for strict positivity."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial. The statement asks for P.natDegree = n with 2 ≤ n, so P is nonzero and its degree is exactly n."
     },
     {
       "declaration": "HessianRigidity.exists_posCoeff_strict_iff",
       "kind": "nat_truncating_sub",
-      "justification": "The hypothesis 2s ≤ n ensures that n−2s in the strict cutoff does not underflow. The included boundary 2s = n gives the false test n < 0."
+      "justification": "The natural-number subtraction n - 2 * s does not truncate, because 2 * s ≤ n is a hypothesis."
     },
     {
       "declaration": "HessianRigidity.hessianDet",
       "kind": "junk_value_api",
-      "justification": "The definition accepts arbitrary functions and deriv returns zero at a point of nondifferentiability. For the polynomial sum in C1, hasDerivAt_homogEval_X, Y, XX, YY and XY (with the same prefix) establish all the required derivatives everywhere, including both axes. The mixed term differentiates first in X, then in Y."
+      "justification": "deriv returns 0 where a function is not differentiable, and the definition assumes no differentiability of F. HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos applies it to HessianRigidity.homogEval P.natDegree P, a polynomial in X and Y, where every derivative taken exists."
     },
     {
       "declaration": "HessianRigidity.homogEval",
       "kind": "nat_truncating_sub",
-      "justification": "Every k in Finset.range (n+1) satisfies k ≤ n. In particular the last exponent n−k is genuinely zero and the factor Y^0 is one even at Y = 0."
+      "justification": "The sum runs over k in Finset.range (n + 1), so k ≤ n and the exponent n - k does not truncate."
     },
     {
       "declaration": "HessianRigidity.laguerrePoly",
       "kind": "junk_value_api",
-      "justification": "At zero input natDegree is zero and the formal derivatives vanish, giving zero. The degree is cast to ℝ before subtracting one. In all compared applications the degree is at least two, where natDegree agrees with ordinary degree."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial, and the definition does not exclude it; the value there is the zero polynomial. HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos, HessianRigidity.cluster_bound, HessianRigidity.multiplicity_bound, HessianRigidity.endpoint_rigidity, HessianRigidity.exists_far_root and HessianRigidity.strict_multiplicity_bound assume 2 ≤ P.natDegree. HessianRigidity.exists_posCoeff_nonneg_iff and HessianRigidity.exists_posCoeff_strict_iff fix the degree to n ≥ 2. The subtraction natDegree - 1 is taken in the reals."
     },
     {
       "declaration": "HessianRigidity.laguerre_nonneg_iff_hessianDet_nonpos",
       "kind": "junk_value_api",
-      "justification": "The explicit assumption 2 ≤ P.natDegree ensures P is nonzero and n−1 is positive in ℝ. The determinant identity at Y = 1 therefore recovers the stated weak sign."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial. The hypothesis 2 ≤ P.natDegree excludes the zero polynomial and all constants, so the value is the true degree."
     },
     {
       "declaration": "HessianRigidity.multiplicity_bound",
       "kind": "junk_value_api",
-      "justification": "The degree floor excludes P = 0. Extending its coefficients to ℂ preserves nonzeroness, so s ≥ 1 bounded by rootMultiplicity implies a genuine root."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial. The hypothesis 2 ≤ P.natDegree excludes the zero polynomial and all constants, so the value is the true degree."
     },
     {
       "declaration": "HessianRigidity.multiplicity_bound",
       "kind": "nat_truncating_sub",
-      "justification": "The proof applies real_quad_factorization to s copies of z, obtaining 2s ≤ n from the disjoint conjugate copies. It uses this inequality to cast the square back from the real clustering bound."
+      "justification": "The natural-number subtraction P.natDegree - 2 * s does not truncate. z has positive imaginary part and multiplicity at least s, and its conjugate is a different root of equal multiplicity, so 2s is at most the degree."
     },
     {
       "declaration": "HessianRigidity.pseudohypDist",
       "kind": "division_operator",
-      "justification": "For arbitrary inputs the complex quotient is zero when z = conj(a). For the pairs in C2 and C5, Im(z−conj(a)) = Im z + Im a > 0, so the denominator is nonzero. At z = a the numerator vanishes as intended."
+      "justification": "The divisor z - conj a is zero when z = conj a, and Lean then gives the value 0; the definition assumes nothing about z or a. HessianRigidity.cluster_bound and HessianRigidity.exists_far_root take z and a with positive imaginary parts, so the divisor has positive imaginary part and is nonzero."
     },
     {
       "declaration": "HessianRigidity.strict_multiplicity_bound",
       "kind": "junk_value_api",
-      "justification": "The hypothesis n ≥ 2 rules out the zero polynomial, so the weak bound used before excluding equality concerns the actual degree."
+      "justification": "Polynomial.natDegree returns 0 on the zero polynomial. The hypothesis 2 ≤ P.natDegree excludes the zero polynomial and all constants, so the value is the true degree."
     },
     {
       "declaration": "HessianRigidity.strict_multiplicity_bound",
       "kind": "nat_truncating_sub",
-      "justification": "The multiplicity premise permits s copies of z among the complex roots. The same number of lower conjugates gives 2s ≤ n independently of the strict sign. C3 and the endpoint argument thus use the ordinary difference."
+      "justification": "The natural-number subtraction P.natDegree - 2 * s does not truncate. z has positive imaginary part and multiplicity at least s, and its conjugate is a different root of equal multiplicity, so 2s is at most the degree."
     }
   ],
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "external_hypotheses": [],
   "open_problems": []
 }

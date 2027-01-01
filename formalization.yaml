@@ -86,7 +86,7 @@ sources:
     location: "https://arxiv.org/abs/1609.07446"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Lemma 3.3 (p. 8 of arXiv:1609.07446v2) shows that a hyperbolic homogeneous polynomial in two variables has a real linear factor and that each of its real linear factors is simple. Theorem 3.5 (p. 10) shows, for a polynomial of degree n >= 3 whose part of degree n is hyperbolic or elliptic, that the Hessian curve is compact. Context only."
   - title: "On some combinatorial formulae coming from Hessian Topology"
     authors:
       - "Adriana Ortiz-Rodríguez"
@@ -96,7 +96,7 @@ sources:
     location: "https://arxiv.org/abs/1611.08226"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Page 3 of arXiv:1611.08226v1 recalls, with credit to Arnold, that (x^2 + y^2)^((n - m)/2) Re((x + iy)^m) is hyperbolic when m <= n < m^2 and n - m is even. Theorems 1 and 2 (pp. 3-4) are identities for binomial coefficients, which the paper applies to the second fundamental forms of this family. Context only."
   - title: "On the non-existence of certain real algebraic surfaces"
     authors:
       - "Miguel Angel Guadarrama-García"
@@ -105,7 +105,7 @@ sources:
     location: "https://arxiv.org/abs/2510.04025"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Corollary 1 (p. 2 of arXiv:2510.04025v1) and Theorems 1 and 2 (p. 3) answer D. A. Panov's problem 1997-6 in Arnold's list, on special parabolic points of graphs, for real polynomials in two variables that satisfy the conditions stated there. Context only."
   - title: "Complete Resolution of B.Shapiro's Conjecture 12"
     authors:
       - "Lande Ma"
@@ -115,7 +115,15 @@ sources:
     location: "https://arxiv.org/abs/2510.08957"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Theorems 1 and 2 (pp. 2-3 of arXiv:2510.08957v1) determine for which real polynomials p of even degree n at least one of p and (n - 1)(p')^2 - n p p'' has a real zero. Shapiro's Conjecture 12 says that this holds for all of them. Context only."
+  - title: "Problems around polynomials: the good, the bad and the ugly..."
+    authors:
+      - "Boris Shapiro"
+    id: "arxiv:1503.05295"
+    type: paper
+    location: "https://arxiv.org/abs/1503.05295"
+    relationship: background
+    note: "Arnold Math. J. 1 (2015), 91-99, doi:10.1007/s40598-015-0008-4. Page 7 of arXiv:1503.05295v1 states Conjecture 11, on the number of real zeros of (n - 1)(p')^2 - n p p'' for a real polynomial p of degree n with simple real zeros, and Conjecture 12, on the same polynomial for even n."
 
 related_formalizations: []
 

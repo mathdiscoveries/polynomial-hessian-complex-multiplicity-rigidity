@@ -81,6 +81,11 @@
       "identifier": "https://arxiv.org/abs/2510.08957",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1503.05295",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
